@@ -99,8 +99,8 @@ main:focus,.phase:focus{outline:none}
     <h1 class="en">I design complex systems so that working with them feels <em>simple</em>.</h1>
     <div class="below">
       <div>
-        <p class="lead pl">Łączę badania, projektowanie interfejsów i pracę z AI. W Comarch projektuję systemy dla operatorów telekomunikacyjnych i rozwijam design system. Samodzielnie wymyśliłam i doprowadziłam do wydania Pinezkę, wtyczkę do zbierania uwag na żywych stronach.</p>
-        <p class="lead en">I combine research, interface design and work with AI. At Comarch I design systems for telecom operators and develop a design system. On my own I came up with and shipped Pinezka, an extension for collecting feedback on live pages.</p>
+        <p class="lead pl">Łączę badania, projektowanie interfejsów i pracę z AI. W Comarch projektuję systemy dla operatorów telekomunikacyjnych i prowadzę prace nad design systemem. Samodzielnie wymyśliłam i doprowadziłam do wydania Pinezkę, wtyczkę do zbierania uwag na żywych stronach.</p>
+        <p class="lead en">I combine research, interface design and work with AI. At Comarch I design systems for telecom operators and lead the work on a design system. On my own I came up with and shipped Pinezka, an extension for collecting feedback on live pages.</p>
       </div>
       <dl class="facts">
         <div><dt><span class="pl">Obecnie</span><span class="en">Currently</span></dt><dd>UX Designer, Comarch</dd></div>
@@ -758,9 +758,49 @@ pre.export .k{color:#ada3ff}pre.export .c{color:#8c8ca3}
 .com .ds h3{font-size:28px;line-height:1.1;margin-top:10px}
 .com .ds p{color:color-mix(in srgb,var(--on-panel) 80%,transparent);font-size:16.5px}
 .com .ds>div{display:grid;gap:14px}
+.com .cx{display:grid;gap:28px;border-radius:20px;border:1px solid color-mix(in srgb,var(--on-panel) 16%,transparent);padding:clamp(20px,3vw,36px)}
+.dsf{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.dsf li{border:1px solid color-mix(in srgb,var(--on-panel) 26%,transparent);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:500}
+.cx-wcag{display:grid;gap:14px}
+.cx-wcag dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;border-top:2px solid var(--on-panel)}
+.cx-wcag dl div{padding-top:14px}
+.cx-wcag dt{font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cx-wcag dd{margin:6px 0 0;font-size:14px;line-height:1.45;color:color-mix(in srgb,var(--on-panel) 70%,transparent)}
+@media (max-width:820px){.cx-wcag dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}}
+.cx-head{display:grid;gap:12px}
+.cx-head h3{font-size:28px;line-height:1.1}
+.cx-head p:not(.label){color:color-mix(in srgb,var(--on-panel) 80%,transparent);font-size:16.5px}
+.cx-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.cx-demo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cx-demo .cx-spec{grid-column:1/-1}
+.cx-theme{border-radius:14px;padding:18px 20px 16px}
+.cx-theme.lt{background:#ffffff;color:#3d4250}
+.cx-theme.dk{background:#0f1320;color:#b9bfce;border:1px solid #2a3040}
+.cx-t{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.cx-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cx-row>div{display:grid;gap:10px;justify-items:start}
+.cx-row small{font-size:12.5px}
+.xb{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:8px;font:600 14px/20px var(--sans);background:#2563eb;color:#fff}
+.xb.h{background:#1d4fd8}
+.xb.f{outline:2px solid #1d4fd8;outline-offset:2px}
+.xb.d{background:#d5d8e0;color:#474c59}
+.dk .xb{background:#5b8def;color:#0f1320}
+.dk .xb.h{background:#8fb1f5}
+.dk .xb.f{outline-color:#8fb1f5}
+.dk .xb.d{background:#3a3f4d;color:#c3c8d4}
+.cx-spec{margin:8px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
+.cx-spec div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--on-panel) 16%,transparent);font-size:14px}
+.cx-spec dt{color:color-mix(in srgb,var(--on-panel) 66%,transparent)}
+.cx-spec dd{margin:0;font:500 13px/1.6 var(--mono)}
+.cx-tab{width:100%;border-collapse:collapse;min-width:620px;font:400 12.5px/1.5 var(--mono)}
+.cx-tab th{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:left;color:color-mix(in srgb,var(--on-panel) 62%,transparent);padding:0 12px 10px 0;border-bottom:1px solid color-mix(in srgb,var(--on-panel) 30%,transparent)}
+.cx-tab td{padding:11px 12px 11px 0;border-bottom:1px solid color-mix(in srgb,var(--on-panel) 14%,transparent);white-space:nowrap}
+.cx-tab td:first-child{font-family:var(--sans);font-size:14px;white-space:normal}
+.cx-tab td i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;border:1px solid color-mix(in srgb,var(--on-panel) 30%,transparent)}
+@media (max-width:820px){.cx-demo{grid-template-columns:minmax(0,1fr)}.cx-spec{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}}
 .tok{display:grid;gap:8px;font:400 13px/1.5 var(--mono)}
 .tok .t{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--on-panel) 8%,transparent)}
-.tok i{width:14px;height:14px;border-radius:4px;background:#6a58ff}
+.tok i{width:14px;height:14px;border-radius:4px;background:#2563eb}
 .tok .v{color:color-mix(in srgb,var(--on-panel) 60%,transparent)}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
 .steps li{counter-increment:s;padding:16px 0 20px;border-top:1px solid color-mix(in srgb,var(--on-panel) 18%,transparent);font-size:15.5px;line-height:1.45;display:grid;gap:8px;align-content:start}
@@ -789,8 +829,9 @@ pre.export .k{color:#ada3ff}pre.export .c{color:#8c8ca3}
       <div class="ds">
         <div><p class="label">Design system</p>
           <h3><span class="pl">Rozbudowany design system oparty na tokenach</span><span class="en">An extensive token-based design system</span></h3>
-          <p class="pl">Pracowałam nad rozbudowanym design systemem dla produktów Comarch. Tokeny porządkują kolory, typografię i odstępy, a wspólne komponenty sprawiają, że rozległe systemy wyglądają i działają spójnie.</p>
-          <p class="en">I worked on an extensive design system for Comarch products. Tokens organise colour, typography and spacing, and shared components make large systems look and behave consistently.</p></div>
+          <p class="pl">Prowadziłam prace nad design systemem dla produktów Comarch. Tokeny i wspólne komponenty dają spójność, a każdy stan, w tym fokus, jest zgodny z WCAG.</p>
+          <p class="en">I led the work on the design system for Comarch products. Tokens and shared components bring consistency, and every state, focus included, meets WCAG.</p>
+          <ul class="dsf"><li><span class="pl">Prowadzenie całości</span><span class="en">Leading the work</span></li><li><span class="pl">Zespół dwóch designerów</span><span class="en">Team of two designers</span></li><li><span class="pl">Figma, zmienne</span><span class="en">Figma variables</span></li><li>WCAG</li></ul></div>
         <div class="tok">
           <div class="t"><i></i><span>primary-500</span><span class="v"><span class="pl">wartość bazowa</span><span class="en">base value</span></span></div>
           <div class="t"><i></i><span>action-primary</span><span class="v"><span class="pl">znaczenie</span><span class="en">meaning</span></span></div>
@@ -798,6 +839,65 @@ pre.export .k{color:#ada3ff}pre.export .c{color:#8c8ca3}
           <p class="foot pl">Przykład poglądowy warstw tokenów, nie fragment systemu Comarch.</p>
           <p class="foot en">An illustrative example of token layers, not an excerpt from the Comarch system.</p>
         </div>
+      </div>
+      <div class="cx">
+        <div class="cx-head">
+          <p class="label"><span class="pl">Przykład komponentu · poglądowy</span><span class="en">Component example · illustrative</span></p>
+          <h3><span class="pl">Przycisk główny: od tokenu do gotowego komponentu</span><span class="en">Primary button: from token to finished component</span></h3>
+          <p class="pl">Tak opisuję komponent w design systemie: stany, wymiary, tokeny i wymagania dostępności. Stan fokusu jest równie ważny jak domyślny, bo od niego zależy, czy da się pracować samą klawiaturą.</p>
+          <p class="en">This is how I describe a component in a design system: states, dimensions, tokens and accessibility requirements. The focus state matters as much as the default one, because it decides whether people can work with the keyboard alone.</p>
+        </div>
+        <div class="cx-grid">
+          <div class="cx-demo">
+            <div class="cx-theme lt">
+              <p class="cx-t"><span class="pl">Motyw jasny</span><span class="en">Light theme</span></p>
+              <div class="cx-row">
+                <div><span class="xb" lang="pl">Zapisz</span><small><span class="pl">Domyślny</span><span class="en">Default</span></small></div>
+                <div><span class="xb h" lang="pl">Zapisz</span><small><span class="pl">Najechanie</span><span class="en">Hover</span></small></div>
+                <div><span class="xb f" lang="pl">Zapisz</span><small><span class="pl">Fokus</span><span class="en">Focus</span></small></div>
+                <div><span class="xb d" lang="pl">Zapisz</span><small><span class="pl">Nieaktywny</span><span class="en">Disabled</span></small></div>
+              </div>
+            </div>
+            <div class="cx-theme dk">
+              <p class="cx-t"><span class="pl">Motyw ciemny</span><span class="en">Dark theme</span></p>
+              <div class="cx-row">
+                <div><span class="xb" lang="pl">Zapisz</span><small><span class="pl">Domyślny</span><span class="en">Default</span></small></div>
+                <div><span class="xb h" lang="pl">Zapisz</span><small><span class="pl">Najechanie</span><span class="en">Hover</span></small></div>
+                <div><span class="xb f" lang="pl">Zapisz</span><small><span class="pl">Fokus</span><span class="en">Focus</span></small></div>
+                <div><span class="xb d" lang="pl">Zapisz</span><small><span class="pl">Nieaktywny</span><span class="en">Disabled</span></small></div>
+              </div>
+            </div>
+            <dl class="cx-spec">
+              <div><dt><span class="pl">Wysokość</span><span class="en">Height</span></dt><dd>40 px</dd></div>
+              <div><dt><span class="pl">Odstęp wewnętrzny</span><span class="en">Padding</span></dt><dd>0 · 16 px</dd></div>
+              <div><dt><span class="pl">Zaokrąglenie</span><span class="en">Radius</span></dt><dd>8 px</dd></div>
+              <div><dt><span class="pl">Tekst</span><span class="en">Text</span></dt><dd>14 / 20 · 600</dd></div>
+            </dl>
+          </div>
+          <div class="cx-wcag">
+            <p class="label">WCAG 2.2 AA</p>
+            <dl>
+              <div><dt>5,1:1 · 5,7:1</dt><dd><span class="pl">Kontrast tekstu przycisku w motywie jasnym i ciemnym. Próg: 4,5:1.</span><span class="en">Button text contrast in the light and dark theme. Threshold: 4.5:1.</span></dd></div>
+              <div><dt>6,6:1 · 8,6:1</dt><dd><span class="pl">Kontrast obrysu fokusu względem tła w obu motywach. Próg: 3:1.</span><span class="en">Focus ring contrast against the background in both themes. Threshold: 3:1.</span></dd></div>
+              <div><dt>2 px + 2 px</dt><dd><span class="pl">Grubość obrysu fokusu i odstęp od przycisku. Fokus widać także na kolorowym tle.</span><span class="en">Focus ring thickness and its offset from the button. Focus stays visible on coloured backgrounds too.</span></dd></div>
+              <div><dt>40 px</dt><dd><span class="pl">Wysokość celu kliknięcia. Wymagane minimum to 24 px.</span><span class="en">Height of the click target. The required minimum is 24 px.</span></dd></div>
+            </dl>
+          </div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Tokeny przycisku">
+            <table class="cx-tab">
+              <thead><tr><th scope="col"><span class="pl">Właściwość</span><span class="en">Property</span></th><th scope="col"><span class="pl">Token komponentu</span><span class="en">Component token</span></th><th scope="col"><span class="pl">Token znaczeniowy</span><span class="en">Semantic token</span></th><th scope="col"><span class="pl">Jasny</span><span class="en">Light</span></th><th scope="col"><span class="pl">Ciemny</span><span class="en">Dark</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="pl">Tło</span><span class="en">Background</span></td><td>button-primary-surface</td><td>action-primary</td><td><i style="background:#2563eb"></i>primary-500</td><td><i style="background:#5b8def"></i>primary-400</td></tr>
+                <tr><td><span class="pl">Tło, najechanie</span><span class="en">Background, hover</span></td><td>button-primary-surface-hover</td><td>action-primary-hover</td><td><i style="background:#1d4fd8"></i>primary-600</td><td><i style="background:#8fb1f5"></i>primary-300</td></tr>
+                <tr><td><span class="pl">Tekst</span><span class="en">Text</span></td><td>button-primary-text</td><td>text-on-action</td><td><i style="background:#ffffff"></i>neutral-0</td><td><i style="background:#0f1320"></i>neutral-900</td></tr>
+                <tr><td><span class="pl">Obrys fokusu</span><span class="en">Focus ring</span></td><td>button-focus-ring</td><td>focus-ring</td><td><i style="background:#1d4fd8"></i>primary-600</td><td><i style="background:#8fb1f5"></i>primary-300</td></tr>
+                <tr><td><span class="pl">Tło, nieaktywny</span><span class="en">Background, disabled</span></td><td>button-disabled-surface</td><td>action-disabled</td><td><i style="background:#d5d8e0"></i>neutral-300</td><td><i style="background:#3a3f4d"></i>neutral-700</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="foot pl">Przykład poglądowy przygotowany na potrzeby portfolio. Nazwy i wartości nie pochodzą z systemu Comarch.</p>
+        <p class="foot en">An illustrative example prepared for this portfolio. Names and values do not come from the Comarch system.</p>
       </div>
       <div style="display:grid;gap:20px">
         <p class="label"><span class="pl">Jak pracuję</span><span class="en">How I work</span></p>
@@ -973,7 +1073,7 @@ pre.export .k{color:#ada3ff}pre.export .c{color:#8c8ca3}
   var root=document.documentElement;
   var pl=document.getElementById('lang-pl'),en=document.getElementById('lang-en');
   var ALT={'pinezka-watek.png':'A lamp store page with a Pinezka thread open: an outlined headline, pins next to elements, a card with a summary and a three-person conversation, and the Comment and List bar at the bottom.','pinezka-nowy-komentarz.png':'Commenting mode: an outline around a product photo and a New comment box with Cancel and Send buttons.','pinezka-lista.png':'The list of comments for a domain: five rows with author, text and status badge, a Show closed switch and a Copy for AI button.','pinezka-eksport-ai.png':'An AI assistant window with the pasted thread export next to the list of comments.','pinezka-start.jpg':'Instructions in the sheet: Launch Pinezka in this sheet, about 2 minutes, six numbered steps with button names.','pinezka-sklep.png':'Chrome Web Store graphic: the Pinezka logo, a headline about team feedback pinned to the page and a view of the extension on a store page.','projekt-ingift.jpg':'Ingift store design: a list of t-shirt designs, a banner for the custom print creator and recommended gifts.','projekt-aryton.jpg':'The Patrizia Aryton store homepage with a spring sale banner and a category menu.','projekt-inzynieria.jpg':'The Inżynieria.com portal homepage with large article tiles and a list of latest news.','projekt-park-wodny.jpg':'The Water Park wellness club page with a menu, a headline and tiles for relaxation and fun.','projekt-saska.jpg':'A Swedish online bookstore with a search box and a book banner.','projekt-servus-comp.jpg':'The Servus Comp homepage: hardware categories, recommended servers and a free infrastructure analysis section.','projekt-galistra.jpg':'The Galistra design office website with a photo of a house, the offer and a quote.','projekt-visiting-lecturer.jpg':'Hands pointing at a laptop screen during a class.','projekt-wud-krk.jpg':'A WUD KRK conference poster in a display case, 28 November 2015.'};
-  var ARIA={'Tryb ciemny':'Dark mode','Widok':'View','Etapy procesu':'Process stages','Etapy':'Stages','Operatorzy':'Operators'};
+  var ARIA={'Tokeny przycisku':'Button tokens','Tryb ciemny':'Dark mode','Widok':'View','Etapy procesu':'Process stages','Etapy':'Stages','Operatorzy':'Operators'};
   var imgs=[].slice.call(document.images).filter(function(i){return i.id!=='lb-img'});imgs.forEach(function(i){i.setAttribute('data-alt-pl',i.alt)});
   var labs=[].slice.call(document.querySelectorAll('[aria-label]')).filter(function(e){return ARIA[e.getAttribute('aria-label')]});labs.forEach(function(e){e.setAttribute('data-label-pl',e.getAttribute('aria-label'))});
   function setLang(l,save){imgs.forEach(function(i){var f=(i.getAttribute('src')||'').split('/').pop();var e=i.getAttribute('data-alt-en')||ALT[f];i.alt=(l==='en'&&e)?e:i.getAttribute('data-alt-pl')});labs.forEach(function(e){var pl=e.getAttribute('data-label-pl');e.setAttribute('aria-label',l==='en'?ARIA[pl]:pl)});root.setAttribute('data-lang',l);root.setAttribute('lang',l);pl.setAttribute('aria-pressed',l==='pl');en.setAttribute('aria-pressed',l==='en');if(save){try{localStorage.setItem('mm-lang',l)}catch(e){}}}
