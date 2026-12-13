@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="pl" data-lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magdalena Matras portfolio</title>
+<meta name="description" content="Portfolio Magdaleny Matras, UX/UI Designer z Krakowa. Case study wtyczki Pinezka, systemy dla telekomunikacji w Comarch, design system i projekty komercyjne.">
+<meta property="og:title" content="Magdalena Matras · UX/UI Designer">
+<meta property="og:description" content="Case study wtyczki Pinezka, systemy dla telekomunikacji w Comarch, design system i projekty komercyjne.">
+<meta property="og:type" content="website">
+<meta name="claude:search" content="Portfolio of Magdalena Matras, a UX/UI designer. It has three views: a start page, a full case study of the Pinezka Chrome extension told through five design process phases, and a page of other projects led by telecom systems and a design system at Comarch. Clean near-white pages in Polish and English with a grotesk typeface, one indigo accent, screenshots and a sticky process menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: three calm views (start, case study, other projects). Strict 12-column rhythm, hairlines instead of boxes, one indigo accent, one italic serif word per headline. */
+:root{--bg:#f6f6f4;--surface:#ffffff;--ink:#111114;--muted:#62626d;--line:#dededa;--accent:#5b47f5;--accent-ink:#4a35e3;--accent-soft:#ecebff;--ok:#0a7d57;--panel:#111114;--on-panel:#f6f6f4;--sans:"Schibsted Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e0e11;--surface:#17171c;--ink:#f2f2f5;--muted:#a1a1ae;--line:#2b2b34;--accent:#6a58ff;--accent-ink:#ada3ff;--accent-soft:#232044;--ok:#4fd6a4;--panel:#1c1c23;--on-panel:#f2f2f5}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e0e11;--surface:#17171c;--ink:#f2f2f5;--muted:#a1a1ae;--line:#2b2b34;--accent:#6a58ff;--accent-ink:#ada3ff;--accent-soft:#232044;--ok:#4fd6a4;--panel:#1c1c23;--on-panel:#f2f2f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+html[data-lang="pl"] .en,html[data-lang="en"] .pl{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--accent-ink)}
+p{margin:0;max-width:64ch}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+img{display:block;max-width:100%;height:auto}
+.label{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.view{display:none}.view.on{display:block}
+html{scroll-padding-top:84px}
+main:focus,.phase:focus{outline:none}
+.skip{position:absolute;left:12px;top:-60px;z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tresc" id="skip"><span class="pl">Przejdź do treści</span><span class="en">Skip to content</span></a>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px 28px;min-height:64px;flex-wrap:wrap}
+.brand{font-weight:600;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-size:15px;font-weight:500;padding:7px 12px;border-radius:999px;color:var(--muted)}
+.top nav a:hover{color:var(--ink)}
+.top nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.lang{display:flex;gap:2px}
+.lang button{border:0;background:none;font:500 13px/1 var(--mono);color:var(--muted);padding:8px 6px;cursor:pointer}
+.theme{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.theme:hover{border-color:var(--ink)}
+.theme .sun{display:none}
+.theme[aria-pressed="true"] .sun{display:block}
+.theme[aria-pressed="true"] .moon{display:none}
+.lang button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#start">Magdalena Matras</a>
+    <nav aria-label="Menu">
+      <a href="#start" data-nav="start"><span class="pl">Start</span><span class="en">Home</span></a>
+      <a href="#pinezka" data-nav="pinezka">Case study: Pinezka</a>
+      <a href="#projekty" data-nav="projekty"><span class="pl">Inne projekty</span><span class="en">Other projects</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Język / Language">
+      <button type="button" id="lang-pl" aria-pressed="true">PL</button>
+      <button type="button" id="lang-en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Tryb ciemny">
+      <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="tresc" tabindex="-1"></div>
+<!-- ===================== START ===================== -->
+<main class="view on" id="view-start" tabindex="-1">
+<style>
+.hero{padding:96px 0 72px}
+.hero h1{font-size:clamp(42px,7vw,92px);line-height:1;max-width:14ch;margin:22px 0 0}
+.hero .below{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;margin-top:56px;align-items:start}
+.hero .lead{font-size:21px;line-height:1.5}
+.facts{margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:500}
+.facts dd a{color:var(--accent-ink)}
+@media (max-width:820px){.hero{padding:56px 0 48px}.hero .below{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:36px}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <p class="label">UX/UI Designer · Kraków</p>
+    <h1 class="pl">Projektuję złożone systemy tak, by praca z nimi była <em>prosta</em>.</h1>
+    <h1 class="en">I design complex systems so that working with them feels <em>simple</em>.</h1>
+    <div class="below">
+      <div>
+        <p class="lead pl">Łączę badania, projektowanie interfejsów i pracę z AI. W Comarch projektuję systemy dla operatorów telekomunikacyjnych i rozwijam design system. Samodzielnie wymyśliłam i doprowadziłam do wydania Pinezkę, wtyczkę do zbierania uwag na żywych stronach.</p>
+        <p class="lead en">I combine research, interface design and work with AI. At Comarch I design systems for telecom operators and develop a design system. On my own I came up with and shipped Pinezka, an extension for collecting feedback on live pages.</p>
+      </div>
+      <dl class="facts">
+        <div><dt><span class="pl">Obecnie</span><span class="en">Currently</span></dt><dd>UX Designer, Comarch</dd></div>
+        <div><dt><span class="pl">Specjalizacja</span><span class="en">Focus</span></dt><dd><span class="pl">Systemy złożone, design systemy, AI w projektowaniu</span><span class="en">Complex systems, design systems, AI in design</span></dd></div>
+        <div><dt><span class="pl">Certyfikaty</span><span class="en">Certificates</span></dt><dd>Generative AI Leader (Google Cloud)<br>Supercharge: AI + UX (Symetria)</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+.entry{padding:0 0 96px}
+.entry .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}
+.tile{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;text-decoration:none;border:1px solid var(--line);background:var(--surface);min-height:520px;transition:transform .25s ease}
+.tile:hover{transform:translateY(-4px)}
+.tile .pic{background:var(--accent-soft);padding:36px 36px 0;flex:1;display:flex;align-items:flex-end;overflow:hidden}
+.tile .pic img{border-radius:12px 12px 0 0;box-shadow:0 20px 50px -20px rgba(17,17,20,.5);width:100%}
+.tile .txt{padding:28px 32px 30px;display:grid;gap:10px}
+.tile h2{font-size:34px;line-height:1.08}
+.tile p{color:var(--muted);font-size:16px}
+.go{font-weight:600;font-size:15px;margin-top:8px;display:inline-flex;gap:8px;align-items:center}
+.go::after{content:"→";transition:transform .25s ease}
+.tile:hover .go::after{transform:translateX(5px)}
+.tile.dark{background:var(--panel);color:var(--on-panel);border-color:var(--panel)}
+.tile.dark .txt{padding-top:32px}
+.tile.dark p,.tile.dark .label{color:color-mix(in srgb,var(--on-panel) 66%,transparent)}
+.tile.dark ul{list-style:none;margin:auto 0 0;padding:0 32px 32px;font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.25;display:grid;gap:0}
+.tile.dark li{padding:12px 0;border-top:1px solid color-mix(in srgb,var(--on-panel) 18%,transparent);display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.tile.dark li small{font:400 12px/1.4 var(--mono);letter-spacing:.04em;color:color-mix(in srgb,var(--on-panel) 60%,transparent);text-align:right}
+@media (max-width:820px){.entry .grid{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}.tile .pic{padding:20px 20px 0}}
+</style>
+<section class="entry">
+  <div class="wrap">
+    <div class="grid">
+      <a class="tile" href="#pinezka">
+        <div class="pic"><img src="assets/pinezka-watek.png" width="1280" height="800" alt="Wtyczka Pinezka na stronie sklepu: pinezki przy elementach i otwarty wątek z rozmową."></div>
+        <div class="txt">
+          <p class="label"><span class="pl">Studium przypadku · pełny proces projektowy</span><span class="en">Case study · full design process</span></p>
+          <h2>Pinezka</h2>
+          <p class="pl">Od wyzwania, przez cele, zasady i system UI, po wtyczkę opublikowaną w Chrome Web Store, z eksportem uwag dla AI.</p>
+          <p class="en">From the challenge, through goals, principles and a UI system, to an extension published in the Chrome Web Store, with feedback export for AI.</p>
+          <span class="go"><span class="pl">Zobacz case study</span><span class="en">View the case study</span></span>
+        </div>
+      </a>
+      <a class="tile dark" href="#projekty">
+        <div class="txt">
+          <p class="label"><span class="pl">Inne projekty</span><span class="en">Other projects</span></p>
+          <h2><span class="pl">Comarch i projekty komercyjne</span><span class="en">Comarch and commercial work</span></h2>
+          <p class="pl">Systemy dla telekomunikacji, design system z tokenami oraz sklepy, platformy i serwisy firmowe.</p>
+          <p class="en">Telecom systems, a token-based design system, plus stores, platforms and corporate sites.</p>
+          <span class="go"><span class="pl">Zobacz projekty</span><span class="en">View projects</span></span>
+        </div>
+        <ul>
+          <li>Comarch <small><span class="pl">telekomunikacja · design system</span><span class="en">telecom · design system</span></small></li>
+          <li>Ingift <small><span class="pl">platforma sprzedażowa</span><span class="en">sales platform</span></small></li>
+          <li>Patrizia Aryton <small>e-commerce</small></li>
+          <li>Inżynieria.com <small>portal</small></li>
+          <li><span class="pl">+ 4 kolejne</span><span class="en">+ 4 more</span></li>
+        </ul>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{padding:88px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(30px,4vw,46px);line-height:1.05}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.cols3 h3{font-size:22px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.cols3 ul{list-style:none;margin:0;padding:0}
+.cols3 li{padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:64px}
+.cert{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:10px;align-content:start}
+.cert h3{font-size:24px;line-height:1.15}
+.cert p{color:var(--muted);font-size:15.5px}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.side div{padding:22px 0;display:grid;gap:6px;align-content:start}
+.side h3{font-size:19px}
+.side img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-bottom:12px}
+.side p{color:var(--muted);font-size:15.5px}
+@media (max-width:820px){.sec-head,.cols3,.certs,.side{grid-template-columns:minmax(0,1fr);gap:24px}.about{padding:56px 0}}
+</style>
+<section class="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span class="pl">Umiejętności</span><span class="en">Skills</span></p>
+      <h2><span class="pl">UX, UI i AI w <em>jednym</em> procesie</span><span class="en">UX, UI and AI in <em>one</em> process</span></h2>
+    </div>
+    <div class="cols3">
+      <div><h3>UX</h3><ul>
+        <li><span class="pl">Zbieranie wymagań i warsztaty z klientem</span><span class="en">Requirements gathering and client workshops</span></li>
+        <li><span class="pl">Analiza danych o użytkownikach i konkurencji</span><span class="en">User data and competitor analysis</span></li>
+        <li><span class="pl">Architektura informacji</span><span class="en">Information architecture</span></li>
+        <li><span class="pl">Makiety i prototypy</span><span class="en">Wireframes and prototypes</span></li>
+        <li><span class="pl">Testy użyteczności: korytarzowe, moderowane, online</span><span class="en">Usability testing: hallway, moderated, online</span></li>
+      </ul></div>
+      <div><h3>UI</h3><ul>
+        <li><span class="pl">Design systemy i tokeny</span><span class="en">Design systems and tokens</span></li>
+        <li><span class="pl">Biblioteki komponentów</span><span class="en">Component libraries</span></li>
+        <li><span class="pl">Motyw jasny i ciemny</span><span class="en">Light and dark themes</span></li>
+        <li><span class="pl">Dostępność WCAG 2.2 AA</span><span class="en">WCAG 2.2 AA accessibility</span></li>
+        <li><span class="pl">Teksty w interfejsie</span><span class="en">Interface copy</span></li>
+      </ul></div>
+      <div><h3>AI</h3><ul>
+        <li><span class="pl">Prototypowanie w kodzie z asystentami AI</span><span class="en">Prototyping in code with AI assistants</span></li>
+        <li><span class="pl">Zasady i polecenia dla agentów AI</span><span class="en">Rules and prompts for AI agents</span></li>
+        <li><span class="pl">Projektowanie funkcji z myślą o AI</span><span class="en">Designing features with AI in mind</span></li>
+        <li><span class="pl">Prywatność danych przy pracy z AI</span><span class="en">Data privacy when working with AI</span></li>
+        <li><span class="pl">Strategia wdrażania AI w zespole</span><span class="en">Strategy for adopting AI in a team</span></li>
+      </ul></div>
+    </div>
+    <div class="certs">
+      <div class="cert"><p class="label">Google Cloud · <span class="pl">certyfikat</span><span class="en">certification</span></p><h3>Generative AI Leader</h3>
+        <p class="pl">Podstawy generatywnej AI, sposoby poprawiania jakości odpowiedzi modeli i strategia wdrażania AI w firmie.</p>
+        <p class="en">Foundations of generative AI, ways to improve model output and the strategy of adopting AI in a company.</p></div>
+      <div class="cert"><p class="label">Symetria Academy · <span class="pl">certyfikat</span><span class="en">certificate</span></p><h3>Supercharge: AI + UX Skills for Product Makers</h3>
+        <p class="pl">Program o tym, jak AI wzmacnia proces projektowy na kolejnych etapach pracy nad produktem.</p>
+        <p class="en">A programme on how AI strengthens the design process at each stage of product work.</p></div>
+    </div>
+    <div class="side">
+      <div><img src="assets/projekt-visiting-lecturer.jpg" alt="Dłonie wskazujące ekran laptopa podczas zajęć."><p class="label">2019</p><h3><span class="pl">Wykładowczyni gościnna na AGH</span><span class="en">Visiting lecturer at AGH</span></h3>
+        <p class="pl">Zajęcia z projektowania interfejsów na Akademii Górniczo-Hutniczej w Krakowie: zasady, warsztaty praktyczne i projekty zespołowe.</p>
+        <p class="en">Classes on interface design at AGH University in Kraków: principles, hands-on workshops and team projects.</p></div>
+      <div><img src="assets/projekt-wud-krk.jpg" alt="Plakat konferencji WUD KRK w gablocie, 28 listopada 2015."><p class="label">2015–2017</p><h3>WUD Kraków</h3>
+        <p class="pl">Współorganizacja krakowskiej konferencji World Usability Day.</p>
+        <p class="en">Co-organising the Kraków World Usability Day conference.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== PINEZKA ===================== -->
+<main class="view" id="view-pinezka" tabindex="-1">
+<style>
+.cs-hero{padding:48px 0 40px}
+.cs-hero h1{font-size:clamp(48px,7.4vw,104px);line-height:.95;margin:0}
+.cs-hero .sub{font-size:clamp(21px,2.4vw,28px);line-height:1.3;letter-spacing:-.015em;max-width:28ch;margin-top:24px;font-weight:500}
+.cs-hero .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;margin-top:8px}
+.top-result{margin:56px 0 0;display:grid;gap:16px}
+.cs-hero .intro{align-self:center}
+.browser{margin:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:0 40px 80px -40px rgba(17,17,20,.5)}
+.browser .chrome{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.browser .chrome i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.browser .url{margin-left:10px;flex:1;background:var(--bg);border-radius:999px;padding:5px 14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.browser .ext{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--ink);background:var(--accent-soft);border-radius:999px;padding:4px 12px 4px 5px}
+.browser .ext img{border-radius:6px}
+.shotwrap{position:relative;background:#faf7f2}
+.shotwrap .main{width:100%}
+.shotwrap .pill{position:absolute;right:2.5%;bottom:3%;width:34%;border-radius:999px;box-shadow:0 10px 30px -8px rgba(17,17,20,.35)}
+.intro-facts{margin-top:32px}
+.intro-facts div{grid-template-columns:96px minmax(0,1fr)}
+.cover{margin:56px 0 0;border-radius:24px;background:var(--accent-soft);padding:clamp(16px,4vw,56px) clamp(16px,4vw,56px) 0;overflow:hidden}
+.cover img{border-radius:14px 14px 0 0;box-shadow:0 30px 70px -30px rgba(17,17,20,.55);width:100%}
+.proc-head{margin:96px 0 0;display:grid;gap:14px}
+.proc-head h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02}
+.proc-head p:not(.label){font-size:20px;line-height:1.5;color:var(--muted)}
+.phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:40px 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.phases li{padding:16px 16px 0 0;display:grid;gap:4px;align-content:start}
+.phases b{font:500 12px/1.4 var(--mono);color:var(--accent-ink)}
+.phases strong{font-size:18px;letter-spacing:-.02em}
+.phases .d{font-size:14px;color:var(--muted);line-height:1.4}
+@media (max-width:820px){.cs-hero .row{grid-template-columns:minmax(0,1fr);gap:28px}.phases{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 0}.cs-hero{padding:48px 0 40px}}
+</style>
+<section class="cs-hero">
+  <div class="wrap">
+    <p class="label"><span class="pl">Studium przypadku · produkt własny · 2026</span><span class="en">Case study · own product · 2026</span></p>
+    <div class="row">
+      <div class="intro">
+        <h1>Pinezka</h1>
+        <p class="sub pl">Wtyczka do Chrome, która przypina uwagi zespołu do elementów żywej strony.</p>
+        <p class="sub en">A Chrome extension that pins team feedback to elements of a live page.</p>
+        <dl class="facts intro-facts">
+          <div><dt><span class="pl">Moja rola</span><span class="en">My role</span></dt><dd><span class="pl">Pomysł, badanie problemu, UX, UI, design system, teksty</span><span class="en">Concept, problem research, UX, UI, design system, copy</span></dd></div>
+          <div><dt><span class="pl">Produkt</span><span class="en">Product</span></dt><dd><span class="pl">Wtyczka do Chrome, wersja 2.3, dostępna w <a href="https://chromewebstore.google.com/detail/pinezka/agjfeafhogneemfeglplcphmfoaonkpm">Chrome Web Store</a></span><span class="en">Chrome extension, version 2.3, available in the <a href="https://chromewebstore.google.com/detail/pinezka/agjfeafhogneemfeglplcphmfoaonkpm">Chrome Web Store</a></span></dd></div>
+        </dl>
+      </div>
+      <figure class="browser">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="url">staging.nordlys.pl</span><span class="ext"><img src="assets/pinezka-ikona.png" alt="" width="20" height="20">Pinezka</span></div>
+        <div class="shotwrap">
+          <img class="main" src="assets/pinezka-hero.png" width="750" height="578" alt="Pinezka w działaniu: nagłówek strony z fioletowym obrysem i pinezką, obok karta z komentarzami trzech osób, podsumowaniem i statusem Otwarte." data-alt-en="Pinezka at work: a page headline with a violet outline and a pin, next to a card with comments from three people, a summary and the Open status.">
+          <img class="pill" src="assets/pinezka-pasek.png" width="238" height="52" alt="Pasek wtyczki z przyciskami Komentuj i Lista." data-alt-en="The extension bar with the Comment and List buttons.">
+        </div>
+      </figure>
+    </div>
+    <div class="top-result">
+    <p class="label"><span class="pl">Efekt na dziś</span><span class="en">Results so far</span></p>
+    <div class="result">
+      <div><p class="big">5,0 <span aria-hidden="true">★</span></p><p class="pl">Średnia ocena w Chrome Web Store (2 oceny, grudzień 2026)</p><p class="en">Average rating in the Chrome Web Store (2 ratings, December 2026)</p></div>
+      <div><p class="big"><span class="pl">Zweryfikowana</span><span class="en">Reviewed</span></p><p class="pl">Wtyczka przeszła weryfikację Google i jest publicznie dostępna w sklepie</p><p class="en">The extension passed Google's review and is publicly available in the store</p></div>
+      <div><p class="big"><span class="pl">Wdrażana</span><span class="en">Rolling out</span></p><p class="pl">Wprowadzam ją jako narzędzie do zbierania uwag w zespole w mojej firmie</p><p class="en">I am introducing it as the team's feedback tool at my company</p></div>
+    </div>
+    <p><a class="storelink" href="https://chromewebstore.google.com/detail/pinezka/agjfeafhogneemfeglplcphmfoaonkpm"><span class="pl">Zobacz Pinezkę w Chrome Web Store</span><span class="en">See Pinezka in the Chrome Web Store</span> →</a></p>
+    </div>
+    <div class="tldr">
+      <p class="label"><span class="pl">W skrócie</span><span class="en">In short</span></p>
+      <dl>
+        <div><dt><span class="pl">Problem</span><span class="en">Problem</span></dt><dd><span class="pl">AI tworzy prototyp w chwilę, a zebranie do niego uwag zespołu nadal trwa dni i odbywa się na zrzutach ekranu.</span><span class="en">AI builds a prototype in moments, while collecting the team's feedback on it still takes days and happens on screenshots.</span></dd></div>
+        <div><dt><span class="pl">Rozwiązanie</span><span class="en">Solution</span></dt><dd><span class="pl">Wtyczka do Chrome: klikasz element strony, piszesz uwagę, a zespół prowadzi rozmowę dokładnie w tym miejscu.</span><span class="en">A Chrome extension: you click a page element, write a note, and the team discusses it in that exact spot.</span></dd></div>
+        <div><dt><span class="pl">Wyróżnik</span><span class="en">What sets it apart</span></dt><dd><span class="pl">Jedno kliknięcie zamienia uwagi w gotowe polecenie dla asystenta AI. Dane zostają w arkuszu zespołu.</span><span class="en">One click turns the notes into a ready prompt for an AI assistant. Data stays in the team's sheet.</span></dd></div>
+        <div><dt><span class="pl">Co dalej</span><span class="en">What is next</span></dt><dd><span class="pl">Testy użyteczności z designerami, deweloperami i osobami z biznesu, które sprawdzą założone miary sukcesu.</span><span class="en">Usability tests with designers, developers and business stakeholders to check the success measures.</span></dd></div>
+      </dl>
+    </div>
+    <div class="proc-head">
+      <p class="label"><span class="pl">Proces projektowy · opis szczegółowy</span><span class="en">Design process · in detail</span></p>
+      <h2><span class="pl">Jak powstała Pinezka, <em>krok po kroku</em></span><span class="en">How Pinezka was made, <em>step by step</em></span></h2>
+      <p class="pl">Poniżej cały proces w pięciu etapach: od zrozumienia problemu, przez projekt i budowę, po plan testów z użytkownikami.</p>
+      <p class="en">Below is the whole process in five stages: from understanding the problem, through design and build, to the plan for testing with users.</p>
+    </div>
+    <ol class="phases" aria-label="Etapy procesu">
+      <li><b>01</b><strong><span class="pl">Zrozumieć</span><span class="en">Understand</span></strong><span class="d"><span class="pl">Problem i ludzie</span><span class="en">Problem and people</span></span></li>
+      <li><b>02</b><strong><span class="pl">Zdefiniować</span><span class="en">Define</span></strong><span class="d"><span class="pl">Cele, miary, ograniczenia</span><span class="en">Goals, measures, constraints</span></span></li>
+      <li><b>03</b><strong><span class="pl">Zaprojektować</span><span class="en">Design</span></strong><span class="d"><span class="pl">Przepływ, ekrany, system UI</span><span class="en">Flow, screens, UI system</span></span></li>
+      <li><b>04</b><strong><span class="pl">Zbudować</span><span class="en">Build</span></strong><span class="d"><span class="pl">AI, iteracje, publikacja</span><span class="en">AI, iterations, release</span></span></li>
+      <li><b>05</b><strong><span class="pl">Sprawdzić</span><span class="en">Validate</span></strong><span class="d"><span class="pl">Plan testów</span><span class="en">Test plan</span></span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.tldr{margin:56px 0 0;display:grid;gap:16px}
+.tldr dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--surface);border:1px solid var(--line);border-radius:20px}
+.tldr dl div{padding:22px 24px;border-left:1px solid var(--line)}
+.tldr dl div:first-child{border-left:0}
+.tldr dt{font-weight:600;font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+.tldr dd{margin:0;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.more{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.more summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 20px;align-items:baseline;padding:20px 0}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font:400 24px/1 var(--sans);color:var(--accent-ink)}
+.more[open] summary::after{content:"–"}
+.more .mt{font-weight:600;font-size:17px}
+.more .mc{color:var(--muted);font-size:14.5px}
+.more summary:hover .mt{color:var(--accent-ink)}
+.more .inner{display:grid;gap:56px;padding:20px 0 48px}
+.result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.result>div{padding:18px 20px 0 0;display:grid;gap:8px;align-content:start}
+.result .big{font-size:clamp(26px,3vw,38px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.result .big span[aria-hidden]{color:var(--accent-ink)}
+.result p:not(.big){color:var(--muted);font-size:15px;line-height:1.45}
+.storelink{font-weight:600;color:var(--accent-ink)}
+@media (max-width:700px){.result{grid-template-columns:minmax(0,1fr)}}
+.status{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;background:var(--accent-soft);border-radius:20px;padding:26px}
+.status>div{display:grid;gap:8px}
+.sdot{width:14px;height:14px;border-radius:50%;background:var(--accent);margin-top:8px;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}
+@media (max-width:820px){.tldr dl{grid-template-columns:minmax(0,1fr)}.tldr dl div{border-left:0;border-top:1px solid var(--line)}.tldr dl div:first-child{border-top:0}.more summary{grid-template-columns:minmax(0,1fr) auto}.more .mc{grid-column:1;grid-row:2}}
+.cs-body{border-top:1px solid var(--line);margin-top:0}
+.cs-body>.wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px;align-items:start}
+.rail{position:sticky;top:88px;padding:56px 0;display:grid;gap:2px}
+.rail button{display:flex;gap:12px;align-items:baseline;text-align:left;border:0;background:none;color:var(--muted);font:500 15px/1.3 var(--sans);padding:9px 0 9px 14px;border-left:2px solid var(--line);cursor:pointer}
+.rail button i{font:500 11px/1 var(--mono);font-style:normal}
+.rail button:hover{color:var(--ink)}
+.rail button.on{color:var(--ink);border-left-color:var(--accent)}
+.rail .mode{margin-top:28px;display:grid;gap:10px;justify-items:start}
+.rail .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.rail .seg button{border:0;border-radius:999px;padding:8px 13px;font:600 13px/1 var(--sans);color:var(--muted);background:none;white-space:nowrap}
+.rail .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.phase{padding:72px 0;border-top:1px solid var(--line);display:grid;gap:56px}
+.phase:first-child{border-top:0}
+.phase>header{display:grid;gap:14px}
+.phase>header .num{font:500 13px/1 var(--mono);color:var(--accent-ink);letter-spacing:.06em}
+.phase>header h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02}
+.phase>header p{font-size:20px;line-height:1.5;color:var(--muted)}
+.block{display:grid;gap:18px}
+.block h3{font-size:24px;line-height:1.15}
+.block>.label{margin-bottom:-6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.split>div{display:grid;gap:14px;align-content:start}
+@media (max-width:960px){.cs-body>.wrap{grid-template-columns:minmax(0,1fr);gap:0}.rail{position:static;padding:20px 0 0;display:flex;flex-wrap:wrap;gap:6px}.rail button{border:1px solid var(--line);border-radius:999px;padding:7px 12px}.rail button.on{border-color:var(--accent)}.rail .mode{margin:8px 0 0;flex-basis:100%;grid-auto-flow:column;align-items:center;justify-content:start}.rail .seg button{border:0;padding:8px 13px}.split{grid-template-columns:minmax(0,1fr)}.phase{padding:48px 0;gap:40px}}
+</style>
+<div class="cs-body">
+<div class="wrap">
+  <nav class="rail" aria-label="Etapy">
+    <button type="button" data-go="f1" class="on"><i>01</i><span class="pl">Zrozumieć</span><span class="en">Understand</span></button>
+    <button type="button" data-go="f2"><i>02</i><span class="pl">Zdefiniować</span><span class="en">Define</span></button>
+    <button type="button" data-go="f3"><i>03</i><span class="pl">Zaprojektować</span><span class="en">Design</span></button>
+    <button type="button" data-go="f4"><i>04</i><span class="pl">Zbudować</span><span class="en">Build</span></button>
+    <button type="button" data-go="f5"><i>05</i><span class="pl">Sprawdzić</span><span class="en">Validate</span></button>
+  </nav>
+  <div>
+
+<style>
+.who{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.who li{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:8px;align-content:start}
+.who b{font-size:18px;letter-spacing:-.02em}
+.who .n{font-size:15.5px;color:var(--muted)}
+.who li.ai{background:var(--accent-soft);border-color:transparent}
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.pains div{border-top:2px solid var(--ink);padding-top:16px;display:grid;gap:8px;align-content:start}
+.pains p{color:var(--muted);font-size:16px}
+@media (max-width:700px){.who,.pains{grid-template-columns:minmax(0,1fr)}}
+</style>
+    <section class="phase" id="f1" tabindex="-1">
+      <header>
+        <p class="num">01</p>
+        <h2><span class="pl">Zrozumieć <em>problem</em></span><span class="en">Understand the <em>problem</em></span></h2>
+        <p class="pl">AI tworzy prototyp w chwilę. Zebranie do niego uwag zespołu nadal trwa dni.</p>
+        <p class="en">AI builds a prototype in moments. Collecting the team's feedback on it still takes days.</p>
+      </header>
+      <div class="block">
+        <p class="label"><span class="pl">Kontekst</span><span class="en">Context</span></p>
+        <div class="split">
+          <div>
+            <p class="pl">Narzędzia generatywne tworzą klikalny prototyp w kodzie niemal od ręki. W tym momencie znika kultura pracy znana z narzędzi projektowych, gdzie komentarz stawia się wprost przy elemencie.</p>
+            <p class="en">Generative tools produce a clickable prototype in code almost instantly. At that moment the working culture known from design tools, where a comment sits right next to an element, disappears.</p>
+          </div>
+          <div>
+            <p class="pl">Zespół wraca do zrzutów ekranu, rysowania strzałek i opisywania zmian na czacie albo w Jirze. Zaobserwowałam to w codziennej pracy zespołu UX i opisałam jako wyzwanie projektowe.</p>
+            <p class="en">The team goes back to screenshots, drawing arrows and describing changes in chat or Jira. I observed this in the daily work of a UX team and wrote it up as a design challenge.</p>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <p class="label"><span class="pl">Odbiorcy</span><span class="en">Audiences</span></p>
+        <h3><span class="pl">Czworo odbiorców, w tym jeden nieoczywisty</span><span class="en">Four audiences, one of them unexpected</span></h3>
+        <ul class="who">
+          <li><b>UX / Product Designer</b><span class="n"><span class="pl">Chce zebrać precyzyjny feedback bez dopytywania, o który przycisk chodzi, i bez przepisywania uwag z kilku miejsc.</span><span class="en">Wants precise feedback without asking which button people mean, and without copying notes from several places.</span></span></li>
+          <li><b><span class="pl">Deweloper</span><span class="en">Developer</span></b><span class="n"><span class="pl">Chce uwagi przypiętej do konkretnego elementu w kodzie, a nie czerwonego kółka na zrzucie.</span><span class="en">Wants a note attached to a specific element in code, not a red circle on a screenshot.</span></span></li>
+          <li><b>Product Owner</b><span class="n"><span class="pl">Chce kliknąć w ekran i wpisać uwagę tak naturalnie jak w komentarzach dokumentu, bez znajomości kodu.</span><span class="en">Wants to click the screen and type a note as naturally as in document comments, with no knowledge of code.</span></span></li>
+          <li class="ai"><b><span class="pl">Asystent AI</span><span class="en">AI assistant</span></b><span class="n"><span class="pl">Potrzebuje uwag w postaci gotowego, uporządkowanego polecenia. To odbiorca, którego klasyczne narzędzia do komentowania nie biorą pod uwagę.</span><span class="en">Needs feedback as a ready, structured prompt. This is an audience that classic commenting tools do not consider.</span></span></li>
+        </ul>
+      </div>
+      <div class="block">
+        <p class="label"><span class="pl">Bolączki</span><span class="en">Pain points</span></p>
+        <div class="pains">
+          <div><h3><span class="pl">Rozproszone ustalenia</span><span class="en">Scattered decisions</span></h3>
+            <p class="pl">Rozmowa toczy się naraz w Jirze, na komunikatorze i w notatce ze spotkania. Nikt nie wie, która wersja ustaleń jest aktualna.</p>
+            <p class="en">The conversation runs in Jira, in chat and in meeting notes at once. Nobody knows which version of the decisions is current.</p></div>
+          <div><h3><span class="pl">Różni wykonawcy</span><span class="en">Different doers</span></h3>
+            <p class="pl">Jedną uwagę poprawi designer w projekcie, inną deweloper w kodzie, a kolejną asystent AI. Każdy potrzebuje tej samej uwagi w innej formie.</p>
+            <p class="en">One note is fixed by a designer in the design file, another by a developer in code, another by an AI assistant. Each needs the same note in a different form.</p></div>
+        </div>
+      </div>
+    </section>
+
+<style>
+.hmw{font-size:clamp(26px,3.4vw,40px);line-height:1.15;letter-spacing:-.025em;font-weight:500;max-width:24ch;border-left:3px solid var(--accent);padding-left:24px;margin:0}
+.scroll{overflow-x:auto}
+table.m{width:100%;border-collapse:collapse;font-size:16px;min-width:520px}
+table.m th,table.m td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.m th{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink)}
+table.m td:nth-child(2){color:var(--muted)}
+table.m td:last-child{font-weight:600;color:var(--accent-ink);white-space:nowrap}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pairs div{border:1px dashed color-mix(in srgb,var(--accent) 60%,transparent);border-radius:18px;padding:22px;display:grid;gap:8px;align-content:start;font-size:16px}
+.limits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.limits li{padding:16px 0;border-top:1px solid var(--line);display:grid;gap:4px}
+.limits .n{color:var(--muted);font-size:15.5px}
+@media (max-width:700px){.pairs,.limits{grid-template-columns:minmax(0,1fr)}}
+</style>
+    <section class="phase" id="f2" tabindex="-1">
+      <header>
+        <p class="num">02</p>
+        <h2><span class="pl">Zdefiniować <em>cel</em></span><span class="en">Define the <em>goal</em></span></h2>
+        <p class="pl">Zanim powstał pierwszy ekran, spisałam pytanie projektowe, miary sukcesu, założenia do sprawdzenia i ograniczenia.</p>
+        <p class="en">Before the first screen existed, I wrote down the design question, success measures, assumptions to test and constraints.</p>
+      </header>
+      <div class="block">
+        <p class="label"><span class="pl">Pytanie projektowe</span><span class="en">Design question</span></p>
+        <blockquote class="hmw pl">Jak przenieść swobodę komentowania na żywe prototypy, aby potoczna uwaga od razu stawała się precyzyjną decyzją projektową?</blockquote>
+        <blockquote class="hmw en">How might we bring the ease of commenting to live prototypes, so that a casual remark immediately becomes a precise design decision?</blockquote>
+      </div>
+      <div class="block">
+        <p class="label"><span class="pl">Miary sukcesu</span><span class="en">Success measures</span></p>
+        <h3><span class="pl">Pięć miar, po których poznam, że to działa</span><span class="en">Five measures that will tell me it works</span></h3>
+        <div class="scroll"><table class="m">
+          <thead><tr><th scope="col"><span class="pl">Miara</span><span class="en">Measure</span></th><th scope="col"><span class="pl">Punkt wyjścia</span><span class="en">Starting point</span></th><th scope="col"><span class="pl">Cel</span><span class="en">Target</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="pl">Czas od pierwszej uwagi do zamknięcia wątku</span><span class="en">Time from first note to resolved thread</span></td><td><span class="pl">2 dni robocze</span><span class="en">2 working days</span></td><td><span class="pl">do 3 godzin</span><span class="en">up to 3 hours</span></td></tr>
+            <tr><td><span class="pl">Czas na ustalenie, o który element chodzi</span><span class="en">Time to work out which element is meant</span></td><td><span class="pl">kilkanaście minut</span><span class="en">ten-plus minutes</span></td><td><span class="pl">1 kliknięcie</span><span class="en">1 click</span></td></tr>
+            <tr><td><span class="pl">Rozmowa przy elemencie</span><span class="en">Conversation at the element</span></td><td><span class="pl">maile, czat, Jira</span><span class="en">email, chat, Jira</span></td><td><span class="pl">2–4 odpowiedzi w wątku</span><span class="en">2–4 replies per thread</span></td></tr>
+            <tr><td><span class="pl">Role w jednym wątku</span><span class="en">Roles in one thread</span></td><td><span class="pl">komunikacja jednostronna</span><span class="en">one-way communication</span></td><td><span class="pl">minimum 3 role</span><span class="en">at least 3 roles</span></td></tr>
+            <tr><td><span class="pl">Zrzuty ekranu ze strzałkami</span><span class="en">Screenshots with arrows</span></td><td><span class="pl">codzienność</span><span class="en">everyday practice</span></td><td>0</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="block">
+        <p class="label"><span class="pl">Założenia do sprawdzenia</span><span class="en">Assumptions to test</span></p>
+        <div class="pairs">
+          <div><b><span class="pl">Element, nie współrzędne</span><span class="en">Element, not coordinates</span></b>
+            <span class="pl">Ludzie oczekują, że komentarz trzyma się elementu strony i nie przesuwa się przy przewijaniu ani zmianie rozdzielczości.</span>
+            <span class="en">People expect a comment to stay with the page element and not drift on scroll or at a different resolution.</span></div>
+          <div><b><span class="pl">Wzmianka i status wystarczą</span><span class="en">A mention and a status are enough</span></b>
+            <span class="pl">Oznaczenie osoby i statusu wątku wprost na ekranie zastąpi osobne zadania w Jirze dla drobnych poprawek.</span>
+            <span class="en">Tagging a person and a thread status right on screen will replace separate Jira tasks for small fixes.</span></div>
+        </div>
+      </div>
+      <div class="block">
+        <p class="label"><span class="pl">Ograniczenia</span><span class="en">Constraints</span></p>
+        <h3><span class="pl">Ramy, które ukształtowały rozwiązanie</span><span class="en">The frame that shaped the solution</span></h3>
+        <ul class="limits">
+          <li><b><span class="pl">Dane zostają u zespołu</span><span class="en">Data stays with the team</span></b><span class="n"><span class="pl">Bez własnego serwera. Komentarze trafiają do Arkusza Google na koncie właściciela.</span><span class="en">No server of its own. Comments go to a Google Sheet on the owner's account.</span></span></li>
+          <li><b><span class="pl">Zero kosztów utrzymania</span><span class="en">No running costs</span></b><span class="n"><span class="pl">Rozwiązanie działa w darmowych limitach usług Google.</span><span class="en">The solution runs within the free limits of Google services.</span></span></li>
+          <li><b><span class="pl">Wiele zespołów i firm</span><span class="en">Many teams and companies</span></b><span class="n"><span class="pl">Każdy admin podłącza własny arkusz. Role: Admin, Recenzent, Czytelnik.</span><span class="en">Each admin connects their own sheet. Roles: Admin, Reviewer, Viewer.</span></span></li>
+          <li><b><span class="pl">Prostota ponad liczbę funkcji</span><span class="en">Simplicity over feature count</span></b><span class="n"><span class="pl">Wtyczka ma działać od razu, bez skomplikowanej konfiguracji i bez żargonu.</span><span class="en">The extension should work right away, with no complicated setup and no jargon.</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+<style>
+.rules{list-style:none;margin:0;padding:0;counter-reset:r;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.rules li{counter-increment:r;padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 0}
+.rules li::before{content:counter(r);font:500 13px/1.9 var(--mono);color:var(--accent-ink);grid-row:span 2}
+.rules .n{color:var(--muted);font-size:15.5px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.flow li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start;font-size:15px;line-height:1.4}
+.flow li b{font:500 12px/1 var(--mono);color:var(--accent-ink)}
+.flow li strong{font-size:16.5px;letter-spacing:-.015em}
+.flow li .n{color:var(--muted)}
+.flow li:last-child{background:var(--accent);border-color:var(--accent);color:#fff}
+.flow li:last-child b,.flow li:last-child .n{color:#fff}
+.flow li:last-child{background:#4a35e3;border-color:#4a35e3}
+.screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+figure{margin:0}
+.screen{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.screen .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.screen .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.screen figcaption{padding:16px 18px 18px;border-top:1px solid var(--line);display:grid;gap:4px;font-size:15px;color:var(--muted)}
+.screen figcaption b{color:var(--ink);font-size:16.5px;letter-spacing:-.015em}
+.setup{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:40px;align-items:start}
+.setup>div{display:grid;gap:14px}
+.setup figure{border:1px solid var(--line);border-radius:16px;overflow:hidden;max-height:520px}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.sw div{font:400 11.5px/1.4 var(--mono);color:var(--muted)}
+.sw i{display:block;aspect-ratio:1;border-radius:14px;border:1px solid var(--line);margin-bottom:8px}
+.sw b{display:block;color:var(--ink);font-weight:500}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kit>div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:16px;align-content:start}
+.kit .ex{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:40px}
+.kit p{font-size:14.5px;color:var(--muted)}
+.btn{font:600 13px/1 var(--sans);padding:11px 16px;border-radius:12px;background:#5b47f5;color:#fff}
+.btn.t{background:none;color:var(--accent-ink);padding:11px 6px}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid #fff;background:#5b47f5;box-shadow:0 0 0 4px rgba(91,71,245,.22);display:inline-block}
+.dot.g{background:#0a7d57;box-shadow:0 0 0 4px rgba(10,125,87,.22)}.dot.c{background:#6b6b78;box-shadow:none;opacity:.6}
+.st{display:inline-flex;gap:8px;align-items:center;font-size:14px}
+.bd{font:600 11px/1.5 var(--sans);padding:2px 9px;border-radius:999px;border:1px solid}
+.bd.o{background:#ece8ff;color:#4330d6;border-color:#cfc8ff}.bd.d{background:#dff7eb;color:#03684b;border-color:#b5e8d0}.bd.a{background:#fde8f5;color:#a1145f;border-color:#f5c3e0}.bd.r{background:#e2f0ff;color:#0a5a9c;border-color:#bcdcfb}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;border-top:2px solid var(--ink)}
+.nums div{padding:18px 16px 0 0}
+.nums dt{font-size:clamp(24px,2.6vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.nums dd{margin:8px 0 0;color:var(--muted);font-size:14.5px;line-height:1.45}
+.copy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.copy div{border-radius:18px;padding:20px;display:grid;gap:6px;font-size:17px;font-weight:500;border:1px solid var(--line);background:var(--surface)}
+.copy div.no s{color:var(--muted)}
+@media (max-width:820px){.rules,.screens,.setup,.kit,.copy{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div{padding-bottom:16px}}
+</style>
+    <section class="phase" id="f3" tabindex="-1">
+      <header>
+        <p class="num">03</p>
+        <h2><span class="pl">Zaprojektować <em>rozwiązanie</em></span><span class="en">Design the <em>solution</em></span></h2>
+        <p class="pl">Od zasad, przez przepływ i kluczowe ekrany, po pełny system UI z dostępnością.</p>
+        <p class="en">From principles, through the flow and key screens, to a full UI system with accessibility.</p>
+      </header>
+      <div class="block">
+        <p class="label"><span class="pl">Zasady projektowe</span><span class="en">Design principles</span></p>
+        <h3><span class="pl">Pięć zasad, do których wracam przy każdej decyzji</span><span class="en">Five principles I return to with every decision</span></h3>
+        <ol class="rules">
+          <li><b><span class="pl">Mniej elementów, nie więcej</span><span class="en">Fewer elements, not more</span></b><span class="n"><span class="pl">Każdy ekran ma jedną główną akcję.</span><span class="en">Every screen has one main action.</span></span></li>
+          <li><b><span class="pl">Jasna hierarchia akcji</span><span class="en">A clear action hierarchy</span></b><span class="n"><span class="pl">Przycisk główny, przycisk tekstowy, ikona. Bez szarych przycisków.</span><span class="en">Primary button, text button, icon. No grey buttons.</span></span></li>
+          <li><b><span class="pl">Najkrótsza droga do celu</span><span class="en">The shortest path to the goal</span></b><span class="n"><span class="pl">Upraszczam każdy krok: lista zamiast formularza, jedno kliknięcie zamiast konfiguracji.</span><span class="en">I simplify every step: a list instead of a form, one click instead of configuration.</span></span></li>
+          <li><b><span class="pl">Edycja w miejscu</span><span class="en">Editing in place</span></b><span class="n"><span class="pl">Klik w nazwę otwiera pole. Bez osobnego „Zapisz”.</span><span class="en">Clicking a name opens a field. No separate Save.</span></span></li>
+          <li><b><span class="pl">Dostępność to wymóg</span><span class="en">Accessibility is a requirement</span></b><span class="n"><span class="pl">WCAG 2.2 AA w obu motywach i pełna obsługa klawiatury.</span><span class="en">WCAG 2.2 AA in both themes and full keyboard support.</span></span></li>
+        </ol>
+      </div>
+      <div class="block">
+        <p class="label"><span class="pl">Przepływ</span><span class="en">Flow</span></p>
+        <h3><span class="pl">Od kliknięcia do zamkniętej uwagi w pięciu krokach</span><span class="en">From a click to a resolved note in five steps</span></h3>
+        <ol class="flow">
+          <li><b>1</b><strong><span class="pl">Komentuj</span><span class="en">Comment</span></strong><span class="n"><span class="pl">Tryb włączany z paska na dole strony.</span><span class="en">A mode switched on from the bar at the bottom of the page.</span></span></li>
+          <li><b>2</b><strong><span class="pl">Wskaż element</span><span class="en">Pick an element</span></strong><span class="n"><span class="pl">Obrys pokazuje, do czego przypnie się uwaga.</span><span class="en">An outline shows what the note will attach to.</span></span></li>
+          <li><b>3</b><strong><span class="pl">Napisz uwagę</span><span class="en">Write the note</span></strong><span class="n"><span class="pl">Podstrona i szerokość okna zapisują się same.</span><span class="en">The subpage and window width are recorded automatically.</span></span></li>
+          <li><b>4</b><strong><span class="pl">Rozmowa i podsumowanie</span><span class="en">Thread and summary</span></strong><span class="n"><span class="pl">Zespół odpowiada, a ustalenia trafiają na górę karty.</span><span class="en">The team replies and decisions go to the top of the card.</span></span></li>
+          <li><b>5</b><strong><span class="pl">Gotowe</span><span class="en">Done</span></strong><span class="n"><span class="pl">Pinezka zmienia kolor. Poprawkę robi człowiek albo AI.</span><span class="en">The pin changes colour. A person or AI makes the fix.</span></span></li>
+        </ol>
+      </div>
+      <div class="block">
+        <p class="label"><span class="pl">Kluczowe ekrany</span><span class="en">Key screens</span></p>
+        <div class="screens">
+          <figure class="screen"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/pinezka-nowy-komentarz.png" width="1280" height="800" alt="Tryb komentowania: obrys wokół zdjęcia produktu i okienko Nowy komentarz z przyciskami Anuluj i Wyślij."><figcaption><b><span class="pl">Nowy komentarz</span><span class="en">New comment</span></b><span class="pl">Obrys elementu usuwa pytanie „o co chodzi?”. Okienko ma jedną główną akcję.</span><span class="en">The element outline removes the question of what is meant. The box has one main action.</span></figcaption></figure>
+          <figure class="screen"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/pinezka-watek.png" width="1280" height="800" alt="Karta wątku z podsumowaniem na górze, wpisami trzech osób, wyborem statusu i polem odpowiedzi."><figcaption><b><span class="pl">Wątek</span><span class="en">Thread</span></b><span class="pl">Podsumowanie na górze karty. Status zmienia się jednym wyborem, bez potwierdzeń.</span><span class="en">The summary sits at the top of the card. Status changes with one choice, no confirmations.</span></figcaption></figure>
+          <figure class="screen"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/pinezka-lista.png" width="1280" height="800" alt="Lista komentarzy dla domeny: pięć wierszy z autorem, treścią i etykietą statusu, przełącznik Pokaż zamknięte i przycisk Kopiuj dla AI."><figcaption><b><span class="pl">Lista uwag</span><span class="en">List of notes</span></b><span class="pl">Wszystkie uwagi z domeny w jednym miejscu. Etykieta statusu jest zawsze widoczna.</span><span class="en">All notes from a domain in one place. The status badge is always visible.</span></figcaption></figure>
+          <figure class="screen"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/pinezka-eksport-ai.png" width="1280" height="800" alt="Okno asystenta AI z wklejonym eksportem wątków obok listy komentarzy."><figcaption><b><span class="pl">Kopiuj dla AI</span><span class="en">Copy for AI</span></b><span class="pl">Otwarte wątki jako uporządkowane polecenie, z elementem strony i podsumowaniem.</span><span class="en">Open threads as a structured prompt, with the page element and the summary.</span></figcaption></figure>
+        </div>
+      </div>
+      <div class="block">
+        <p class="label"><span class="pl">Pierwsze uruchomienie</span><span class="en">First run</span></p>
+        <div class="setup">
+          <div>
+            <h3><span class="pl">Najtrudniejszy moment: podłączenie arkusza</span><span class="en">The hardest moment: connecting the sheet</span></h3>
+            <p class="pl">Brak własnego serwera oznacza, że admin jednorazowo uruchamia skrypt w swoim arkuszu. To jedyne techniczne miejsce w produkcie, więc poświęciłam mu najwięcej pracy.</p>
+            <p class="en">Having no server means the admin runs a script in their sheet once. It is the only technical spot in the product, so I gave it the most work.</p>
+            <p class="pl">Kreator we wtyczce ma dwa kroki: skopiuj arkusz, wklej adres. Instrukcja czeka w samym arkuszu, podaje czas (około 2 minut) i prowadzi krok po kroku nazwami przycisków, które widzi użytkownik. Poprawny adres podłącza się sam, a błędny od razu dostaje podpowiedź.</p>
+            <p class="en">The wizard in the extension has two steps: copy the sheet, paste the address. The instructions wait in the sheet itself, state the time (about 2 minutes) and lead step by step using the button names the user sees. A correct address connects by itself and a wrong one gets a hint at once.</p>
+          </div>
+          <figure><img src="assets/pinezka-start.jpg" width="1100" height="1514" alt="Instrukcja w arkuszu: Uruchom Pinezkę w tym arkuszu, około 2 minuty, sześć ponumerowanych kroków z nazwami przycisków."></figure>
+        </div>
+      </div>
+      <div class="block">
+        <p class="label"><span class="pl">System UI</span><span class="en">UI system</span></p>
+        <h3><span class="pl">Jeden akcent, dwa motywy, kolory tylko z tokenów</span><span class="en">One accent, two themes, colours from tokens only</span></h3>
+        <p class="pl">Cały wygląd i zachowanie wtyczki opisałam w jednym dokumencie: zasady, kolor, typografia, kształt, komponenty, komunikaty i lista kontrolna zmiany. Motyw ciemny ma osobno dobrane wartości, nie jest odwróceniem jasnego.</p>
+        <p class="en">I described the whole look and behaviour of the extension in one document: principles, colour, typography, shape, components, messages and a change checklist. The dark theme has separately chosen values, it is not an inverted light theme.</p>
+        <div class="sw">
+          <div><i style="background:#5b47f5"></i><b>accent</b>#5b47f5</div>
+          <div><i style="background:#f1efff"></i><b>accent-soft</b>#f1efff</div>
+          <div><i style="background:#16161d"></i><b>text</b>#16161d</div>
+          <div><i style="background:#f7f7fa"></i><b>surface</b>#f7f7fa</div>
+          <div><i style="background:#0a7d57"></i><b>success</b>#0a7d57</div>
+          <div><i style="background:#e11d48"></i><b>danger</b>#e11d48</div>
+        </div>
+        <div class="kit">
+          <div><p class="label"><span class="pl">Przyciski</span><span class="en">Buttons</span></p><div class="ex"><span class="btn" lang="pl">Komentuj</span><span class="btn t" lang="pl">Kopiuj dla AI</span></div><p class="pl">Jeden przycisk główny na ekran. Reszta to przyciski tekstowe i ikony.</p><p class="en">One primary button per screen. The rest are text buttons and icons.</p></div>
+          <div><p class="label"><span class="pl">Pinezki i statusy</span><span class="en">Pins and statuses</span></p><div class="ex"><span class="st"><i class="dot"></i><span class="pl">Otwarte</span><span class="en">Open</span></span><span class="st"><i class="dot g"></i><span class="pl">Gotowe</span><span class="en">Done</span></span><span class="st"><i class="dot c"></i><span class="pl">Zamknięte</span><span class="en">Closed</span></span></div><p class="pl">Postęp widać po kolorze pinezki, bez otwierania wątku.</p><p class="en">Progress is visible from the pin colour, without opening the thread.</p></div>
+          <div><p class="label"><span class="pl">Etykiety</span><span class="en">Badges</span></p><div class="ex"><span class="bd o" lang="pl">Otwarte</span><span class="bd d" lang="pl">Gotowe</span><span class="bd a">Admin</span><span class="bd r" lang="pl">Recenzent</span></div><p class="pl">Każda ma tło, tekst i obramowanie.</p><p class="en">Each has a fill, text and border.</p></div>
+        </div>
+      </div>
+      <div class="block">
+        <p class="label"><span class="pl">Dostępność</span><span class="en">Accessibility</span></p>
+        <dl class="nums">
+          <div><dt>WCAG 2.2 AA</dt><dd><span class="pl">Poziom spełniony w obu motywach</span><span class="en">Level met in both themes</span></dd></div>
+          <div><dt>4,72:1</dt><dd><span class="pl">Najniższy kontrast tekstu w systemie, przy progu 4,5:1</span><span class="en">Lowest text contrast in the system, against a 4.5:1 threshold</span></dd></div>
+          <div><dt>3,55:1</dt><dd><span class="pl">Obramowania pól, przy progu 3:1</span><span class="en">Field borders, against a 3:1 threshold</span></dd></div>
+          <div><dt>Tab · Enter · Esc</dt><dd><span class="pl">Cała ścieżka komentowania z klawiatury, z widocznym fokusem i wyłączaniem animacji</span><span class="en">The whole commenting path from the keyboard, with visible focus and motion that can be switched off</span></dd></div>
+        </dl>
+      </div>
+      <div class="block">
+        <p class="label"><span class="pl">Język interfejsu</span><span class="en">Interface language</span></p>
+        <h3><span class="pl">Krótko, po ludzku, w drugiej osobie</span><span class="en">Short, human, in the second person</span></h3>
+        <div class="copy">
+          <div class="no"><span class="label"><span class="pl">Tak nie piszę</span><span class="en">Not like this</span></span><s lang="pl">Zaproś użytkownika do workspace'u</s></div>
+          <div><span class="label"><span class="pl">Tak piszę</span><span class="en">Like this</span></span><span lang="pl">Dodaj osobę</span></div>
+        </div>
+      </div>
+    </section>
+
+<style>
+pre.export{margin:0;background:#15151c;color:#e8e8f2;border-radius:18px;padding:24px;font:400 13px/1.7 var(--mono);overflow-x:auto}
+pre.export .k{color:#ada3ff}pre.export .c{color:#8c8ca3}
+.iter{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.iter li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px;padding:18px 0;border-top:1px solid var(--line)}
+.iter .n{color:var(--muted);font-size:16px}
+.wide{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+@media (max-width:700px){.iter li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+    <section class="phase" id="f4" tabindex="-1">
+      <header>
+        <p class="num">04</p>
+        <h2><span class="pl">Zbudować i <em>wydać</em></span><span class="en">Build and <em>ship</em></span></h2>
+        <p class="pl">Projekt nie skończył się na makietach. Doprowadziłam go do wtyczki opublikowanej w Chrome Web Store, pracując z asystentem AI.</p>
+        <p class="en">The project did not end at mockups. I took it to an extension published in the Chrome Web Store, working with an AI assistant.</p>
+      </header>
+      <div class="block">
+        <p class="label"><span class="pl">Praca z AI</span><span class="en">Working with AI</span></p>
+        <div class="split">
+          <div><h3><span class="pl">Zasady projektu jako instrukcja dla AI</span><span class="en">Project rules as instructions for AI</span></h3>
+            <p class="pl">Spisałam cel, założenia i wytyczne tak, by asystent AI trzymał się ich przy każdej zmianie w kodzie: prostota ponad liczbę funkcji, kolory tylko z tokenów, kontrast sprawdzany w obu motywach, pełna obsługa klawiatury.</p>
+            <p class="en">I wrote down the goal, assumptions and guidelines so that the AI assistant follows them with every code change: simplicity over feature count, colours from tokens only, contrast checked in both themes, full keyboard support.</p></div>
+          <div><h3><span class="pl">Moja rola: decyzje i jakość</span><span class="en">My role: decisions and quality</span></h3>
+            <p class="pl">AI przyspiesza wykonanie. Po mojej stronie zostało to, co ważne dla użytkownika: co budujemy, w jakiej kolejności, jak ma się zachowywać każdy stan i czy efekt spełnia listę kontrolną zmiany.</p>
+            <p class="en">AI speeds up execution. What matters to the user stayed with me: what we build, in what order, how each state should behave and whether the result passes the change checklist.</p></div>
+        </div>
+      </div>
+      <div class="block">
+        <p class="label"><span class="pl">Funkcja dla AI</span><span class="en">A feature for AI</span></p>
+        <div class="split">
+          <div><h3><span class="pl">Uwagi, które rozumie człowiek i asystent</span><span class="en">Notes that a person and an assistant both understand</span></h3>
+            <p class="pl">Przycisk „Kopiuj dla AI” zamienia otwarte wątki w uporządkowany tekst. Podsumowanie spisane przez człowieka ma pierwszeństwo przed rozmową, a rozmowa jest tylko kontekstem.</p>
+            <p class="en">The Copy for AI button turns open threads into structured text. A summary written by a person takes priority over the conversation, and the conversation is only context.</p>
+            <p class="pl">Eksport trafia wyłącznie do schowka. Użytkownik sam decyduje, gdzie go wklei.</p>
+            <p class="en">The export goes to the clipboard only. The user decides where to paste it.</p></div>
+          <pre class="export" lang="pl"><span class="c">## 1. /oferta · Otwarte</span>
+- <span class="k">Adres:</span> https://klient.pl/oferta
+- <span class="k">Selektor CSS:</span> `section.hero h1`
+- <span class="k">Szerokość okna:</span> 390 px
+- <span class="k">Tekst elementu:</span> „Strony, które sprzedają”
+
+<span class="k">Podsumowanie (to zrób):</span>
+> Nagłówek 32 px poniżej 400 px.
+
+<span class="k">Rozmowa, czyli kontekst:</span>
+1. Anna · 10:15
+   > Na telefonie nagłówek łamie się
+     w złym miejscu.</pre>
+        </div>
+      </div>
+      <div class="block">
+        <p class="label"><span class="pl">Iteracje</span><span class="en">Iterations</span></p>
+        <h3><span class="pl">Co zmieniło się między pierwszą wersją a 2.3</span><span class="en">What changed between the first version and 2.3</span></h3>
+        <ul class="iter">
+          <li><b><span class="pl">Dostęp tylko do wybranych stron</span><span class="en">Access to chosen pages only</span></b><span class="n"><span class="pl">Wtyczka działa wyłącznie na stronach, które użytkownik sam doda. Osobom z wcześniejszej wersji podpowiada strony z ich przestrzeni.</span><span class="en">The extension runs only on pages the user adds. People coming from an earlier version get their spaces' pages suggested.</span></span></li>
+          <li><b><span class="pl">Logowanie kontem Google</span><span class="en">Signing in with Google</span></b><span class="n"><span class="pl">Zamiast kluczy dostępu. Mniej kroków i jasne role w przestrzeni.</span><span class="en">Instead of access keys. Fewer steps and clear roles in a space.</span></span></li>
+          <li><b><span class="pl">Zapis w tle</span><span class="en">Saving in the background</span></b><span class="n"><span class="pl">Komentarz widać od razu. Gdy zapis się nie uda, zmiana się cofa, a tekst wraca do pola.</span><span class="en">A comment shows at once. If saving fails, the change is undone and the text returns to the field.</span></span></li>
+          <li><b><span class="pl">Pinezki od razu po przeładowaniu</span><span class="en">Pins right after reload</span></b><span class="n"><span class="pl">Ostatnio wczytane pinezki pojawiają się natychmiast, a arkusz odświeża je w tle.</span><span class="en">Recently loaded pins appear instantly while the sheet refreshes them in the background.</span></span></li>
+          <li><b><span class="pl">Wersja firmowa</span><span class="en">Company edition</span></b><span class="n"><span class="pl">Ten sam produkt z logowaniem wyłącznie kontem służbowym i danymi w arkuszach firmy.</span><span class="en">The same product with work-account sign-in only and data in the company's sheets.</span></span></li>
+        </ul>
+      </div>
+      <div class="block">
+        <p class="label"><span class="pl">Publikacja</span><span class="en">Release</span></p>
+        <h3><span class="pl">Komplet materiałów do wydania</span><span class="en">A full set of release materials</span></h3>
+        <p class="pl">Przygotowałam stronę produktu, 25-sekundowy film pokazujący działanie, grafiki i opis do Chrome Web Store oraz politykę prywatności napisaną prostym językiem. Wtyczka przeszła weryfikację Google i jest dostępna w sklepie.</p>
+        <p class="en">I prepared the product page, a 25-second film showing how it works, graphics and a listing for the Chrome Web Store, and a privacy policy in plain language. The extension passed Google's review and is available in the store.</p>
+        <div class="wide"><img src="assets/pinezka-sklep.png" width="1400" height="560" alt="Grafika do Chrome Web Store: logo Pinezki, hasło Uwagi zespołu przypięte do strony i widok wtyczki na stronie sklepu."></div>
+      </div>
+    </section>
+
+    <section class="phase" id="f5" tabindex="-1">
+      <header>
+        <p class="num">05</p>
+        <h2><span class="pl">Sprawdzić z <em>użytkownikami</em></span><span class="en">Validate with <em>users</em></span></h2>
+        <p class="pl">Pinezka jest w Chrome Web Store i ma pierwsze oceny. Kolejny krok to testy użyteczności, które zweryfikują założenia i miary z etapu 02.</p>
+        <p class="en">Pinezka is in the Chrome Web Store and has its first ratings. The next step is usability testing that will verify the assumptions and measures from stage 02.</p>
+      </header>
+      <div class="block">
+        <p class="label"><span class="pl">Plan</span><span class="en">Plan</span></p>
+        <ul class="limits">
+          <li><b><span class="pl">Trzy role w jednym badaniu</span><span class="en">Three roles in one study</span></b><span class="n"><span class="pl">Designer, deweloper i osoba z biznesu pracują na tym samym wątku.</span><span class="en">A designer, a developer and a business stakeholder work on the same thread.</span></span></li>
+          <li><b><span class="pl">Dwa założenia</span><span class="en">Two assumptions</span></b><span class="n"><span class="pl">Czy przypięcie do elementu jest zrozumiałe i czy status zastępuje zadanie w Jirze.</span><span class="en">Whether pinning to an element is understood, and whether a status replaces a Jira task.</span></span></li>
+          <li><b><span class="pl">Pięć miar</span><span class="en">Five measures</span></b><span class="n"><span class="pl">Pomiar na prawdziwych projektach, od czasu zamknięcia wątku po liczbę zrzutów ekranu.</span><span class="en">Measured on real projects, from thread resolution time to the number of screenshots.</span></span></li>
+          <li><b><span class="pl">Pętla z AI</span><span class="en">The AI loop</span></b><span class="n"><span class="pl">Czy eksport pozwala asystentowi wprowadzić poprawkę bez dopytywania.</span><span class="en">Whether the export lets an assistant make the fix without follow-up questions.</span></span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
+
+<style>
+.nextup{padding:72px 0;border-top:1px solid var(--line)}
+.nextup a{display:flex;justify-content:space-between;align-items:baseline;gap:24px;text-decoration:none;flex-wrap:wrap}
+.nextup strong{font-size:clamp(32px,5vw,64px);letter-spacing:-.03em;line-height:1}
+.nextup a:hover strong{color:var(--accent-ink)}
+</style>
+<section class="nextup"><div class="wrap"><a href="#projekty"><span class="label"><span class="pl">Dalej</span><span class="en">Next</span></span><strong><span class="pl">Inne projekty →</span><span class="en">Other projects →</span></strong></a></div></section>
+</main>
+
+<!-- ===================== PROJEKTY ===================== -->
+<main class="view" id="view-projekty" tabindex="-1">
+<style>
+.pr-hero{padding:72px 0 56px}
+.pr-hero h1{font-size:clamp(44px,7vw,92px);line-height:.98;margin-top:18px;max-width:14ch}
+.pr-hero p.lead{font-size:21px;line-height:1.5;margin-top:28px;color:var(--muted)}
+.com{background:var(--panel);color:var(--on-panel);border-radius:28px;padding:clamp(24px,5vw,64px);display:grid;gap:56px}
+.com .label{color:color-mix(in srgb,var(--on-panel) 62%,transparent)}
+.com .head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
+.com h2{font-size:clamp(34px,5vw,60px);line-height:1;margin-top:14px}
+.com h2 em{color:#ada3ff}
+.com .head p{color:color-mix(in srgb,var(--on-panel) 80%,transparent);font-size:18px}
+.com .cl{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.com .cl li{border:1px solid color-mix(in srgb,var(--on-panel) 26%,transparent);border-radius:999px;padding:6px 14px;font-size:14.5px;font-weight:500}
+.com .areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;list-style:none;margin:0;padding:0}
+.com .areas li{padding:18px 0;border-top:1px solid color-mix(in srgb,var(--on-panel) 18%,transparent);display:grid;gap:4px}
+.com .areas b{font-size:19px;letter-spacing:-.02em}
+.com .areas .n{color:color-mix(in srgb,var(--on-panel) 68%,transparent);font-size:15.5px}
+.com .ds{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start;border-radius:20px;background:color-mix(in srgb,var(--on-panel) 7%,transparent);padding:clamp(20px,3vw,36px)}
+.com .ds h3{font-size:28px;line-height:1.1;margin-top:10px}
+.com .ds p{color:color-mix(in srgb,var(--on-panel) 80%,transparent);font-size:16.5px}
+.com .ds>div{display:grid;gap:14px}
+.tok{display:grid;gap:8px;font:400 13px/1.5 var(--mono)}
+.tok .t{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--on-panel) 8%,transparent)}
+.tok i{width:14px;height:14px;border-radius:4px;background:#6a58ff}
+.tok .v{color:color-mix(in srgb,var(--on-panel) 60%,transparent)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+.steps li{counter-increment:s;padding:16px 0 20px;border-top:1px solid color-mix(in srgb,var(--on-panel) 18%,transparent);font-size:15.5px;line-height:1.45;display:grid;gap:8px;align-content:start}
+.steps li::before{content:counter(s,decimal-leading-zero);font:500 12px/1 var(--mono);color:#ada3ff}
+.com .foot{color:color-mix(in srgb,var(--on-panel) 60%,transparent);font:400 14.5px/1.5 var(--sans)}
+@media (max-width:820px){.com .head,.com .areas,.com .ds{grid-template-columns:minmax(0,1fr);gap:20px}.com .areas{gap:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.com{gap:36px}}
+</style>
+<section class="pr-hero">
+  <div class="wrap">
+    <p class="label"><span class="pl">Inne projekty</span><span class="en">Other projects</span></p>
+    <h1><span class="pl">Od sieci 5G po sklep z <em>koszulkami</em></span><span class="en">From 5G networks to a <em>t-shirt</em> store</span></h1>
+    <p class="lead pl">Systemy dla operatorów telekomunikacyjnych w Comarch oraz sklepy, platformy i serwisy firmowe z wcześniejszych lat.</p>
+    <p class="lead en">Systems for telecom operators at Comarch, plus stores, platforms and corporate sites from earlier years.</p>
+  </div>
+</section>
+<section style="padding-bottom:88px">
+  <div class="wrap">
+    <div class="com">
+      <div class="head">
+        <div><p class="label">01 · Comarch · UX Designer</p>
+          <h2><span class="pl">Sieć operatora na <em>jednym</em> ekranie</span><span class="en">An operator's network on <em>one</em> screen</span></h2></div>
+        <div><p class="pl">Projektuję systemy do zarządzania siecią telekomunikacyjną i automatyzacji procesów operatorów. Korzystają z nich inżynierowie, którzy pracują z nimi cały dzień i muszą szybko podejmować decyzje.</p>
+          <p class="en">I design systems for managing telecom networks and automating operators' processes. They are used by engineers who work with them all day and have to make decisions fast.</p></div>
+      </div>
+      <ul class="cl" aria-label="Operatorzy"><li>LG U+</li><li>Vodafone Germany</li><li>T-Mobile</li><li>Telekom Deutschland</li><li>KPN</li><li>GlobalConnect</li><li>Sunrise</li></ul>
+      <div class="ds">
+        <div><p class="label">Design system</p>
+          <h3><span class="pl">Rozbudowany design system oparty na tokenach</span><span class="en">An extensive token-based design system</span></h3>
+          <p class="pl">Pracowałam nad rozbudowanym design systemem dla produktów Comarch. Tokeny porządkują kolory, typografię i odstępy, a wspólne komponenty sprawiają, że rozległe systemy wyglądają i działają spójnie.</p>
+          <p class="en">I worked on an extensive design system for Comarch products. Tokens organise colour, typography and spacing, and shared components make large systems look and behave consistently.</p></div>
+        <div class="tok">
+          <div class="t"><i></i><span>primary-500</span><span class="v"><span class="pl">wartość bazowa</span><span class="en">base value</span></span></div>
+          <div class="t"><i></i><span>action-primary</span><span class="v"><span class="pl">znaczenie</span><span class="en">meaning</span></span></div>
+          <div class="t"><i></i><span>button-primary-surface</span><span class="v"><span class="pl">komponent</span><span class="en">component</span></span></div>
+          <p class="foot pl">Przykład poglądowy warstw tokenów, nie fragment systemu Comarch.</p>
+          <p class="foot en">An illustrative example of token layers, not an excerpt from the Comarch system.</p>
+        </div>
+      </div>
+      <div style="display:grid;gap:20px">
+        <p class="label"><span class="pl">Jak pracuję</span><span class="en">How I work</span></p>
+        <ol class="steps">
+          <li><span class="pl">Zbieram wymagania i oczekiwania klienta.</span><span class="en">I gather the client's requirements and expectations.</span></li>
+          <li><span class="pl">Przygotowuję pytania i robię wstępny research.</span><span class="en">I prepare questions and do preliminary research.</span></li>
+          <li><span class="pl">Uzgadniam pytania z Product Ownerem i prowadzę warsztaty z klientem.</span><span class="en">I align the questions with the Product Owner and run client workshops.</span></li>
+          <li><span class="pl">Tworzę pierwsze makiety i omawiam je w zespole.</span><span class="en">I create first wireframes and review them with the team.</span></li>
+          <li><span class="pl">Sprawdzam prototypy w testach korytarzowych.</span><span class="en">I check prototypes in hallway tests.</span></li>
+          <li><span class="pl">Prezentuję rozwiązania klientowi wraz z uzasadnieniem.</span><span class="en">I present solutions to the client with the reasoning.</span></li>
+          <li><span class="pl">Przekazuję makiety deweloperom i dostosowuję je przy wdrożeniu.</span><span class="en">I hand mockups to developers and adjust them during implementation.</span></li>
+          <li><span class="pl">Zbieram opinie i prowadzę moderowane testy użyteczności.</span><span class="en">I collect feedback and run moderated usability tests.</span></li>
+        </ol>
+        <p class="foot pl">Ekrany tych systemów są poufne, dlatego pokazuję zakres i sposób pracy zamiast makiet.</p>
+        <p class="foot en">The screens of these systems are confidential, so I show the scope and way of working instead of mockups.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.older{padding:0 0 96px}
+.older .sec-head{margin-bottom:24px}
+.older .then{margin:0 0 32px;padding:16px 20px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;font-size:16px;color:var(--muted);max-width:76ch}
+.rows{display:grid;gap:0}
+.rows article{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;padding:56px 0;border-top:1px solid var(--line);align-items:start}
+.rows .info{display:grid;gap:14px;align-content:start;position:sticky;top:96px}
+.rows .i{font:500 12px/1 var(--mono);color:var(--accent-ink)}
+.rows h3{font-size:34px;line-height:1.05}
+.rows .kind{font-size:14.5px;color:var(--muted);margin-top:6px}
+.rows p{font-size:16px}
+.rows .role{font-size:14.5px;color:var(--muted);padding-top:14px;border-top:1px solid var(--line)}
+.rows .role b{display:block;color:var(--ink);font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gal figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gal.n3 figure:first-child,.gal.n1 figure{grid-column:1/-1}
+.gal figure img{background:#fff}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top center}
+.gal.n3 figure:first-child img,.gal.n1 img{aspect-ratio:16/9}
+.gal figcaption{padding:12px 16px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+@media (max-width:820px){.rows article{grid-template-columns:minmax(0,1fr);gap:24px;padding:40px 0}.rows .info{position:static}}
+</style>
+<section class="older">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">02 · <span class="pl">Projekty komercyjne · 2017</span><span class="en">Commercial projects · 2017</span></p>
+      <h2><span class="pl">Sklepy, platformy i serwisy <em>firmowe</em></span><span class="en">Stores, platforms and <em>corporate</em> sites</span></h2>
+    </div>
+    <p class="then pl">To projekty z 2017 roku. Serwisy były od tego czasu rozwijane i zmieniane przez kolejne zespoły, dlatego dzisiaj mogą wyglądać inaczej. Opisuję zakres i efekty mojej pracy z tamtego okresu.</p>
+    <p class="then en">These projects date from 2017. The sites have since been developed and changed by other teams, so they may look different today. I describe the scope and results of my work at that time.</p>
+    <div class="rows">
+      <article>
+        <div class="info"><span class="i">01</span>
+          <h3>Ingift</h3><p class="kind"><span class="pl">Platforma sprzedażowa</span><span class="en">Sales platform</span></p>
+          <p class="pl">Platforma dla kupujących produkty z nadrukiem i dla twórców, którzy projektują koszulki i otwierają własne sklepy. Architektura informacji, kreator koszulek, panel sklepu, konto kupującego, testy z użytkownikami i nadzór nad wersją beta.</p>
+        <p class="en">A platform for buyers of printed products and for creators who design t-shirts and open their own shops. Information architecture, t-shirt creator, shop panel, buyer account, user testing and supervision of the beta.</p>
+          <p class="role"><b><span class="pl">Jedyna UX designerka</span><span class="en">Sole UX designer</span></b><span class="pl">z programistami back-end i front-end</span><span class="en">with back-end and front-end developers</span></p>
+        </div>
+        <div class="gal n4">
+          <figure><img src="assets/p-ingift-20.jpg" alt="Ingift: Szkice na papierze" data-alt-en="Ingift: Paper sketches"><figcaption><span class="pl">Szkice na papierze</span><span class="en">Paper sketches</span></figcaption></figure>
+          <figure><img src="assets/p-ingift-02.jpg" alt="Ingift: Makieta kreatora koszulek" data-alt-en="Ingift: T-shirt creator wireframe"><figcaption><span class="pl">Makieta kreatora koszulek</span><span class="en">T-shirt creator wireframe</span></figcaption></figure>
+          <figure><img src="assets/p-ingift-11.jpg" alt="Ingift: Kreator: projekt końcowy" data-alt-en="Ingift: Creator: final design"><figcaption><span class="pl">Kreator: projekt końcowy</span><span class="en">Creator: final design</span></figcaption></figure>
+          <figure><img src="assets/p-ingift-06.jpg" alt="Ingift: Strona główna: projekt końcowy" data-alt-en="Ingift: Homepage: final design"><figcaption><span class="pl">Strona główna: projekt końcowy</span><span class="en">Homepage: final design</span></figcaption></figure>
+        </div>
+      </article>
+      <article>
+        <div class="info"><span class="i">02</span>
+          <h3>Patrizia Aryton</h3><p class="kind"><span class="pl">Sklep internetowy · moda</span><span class="en">Online store · fashion</span></p>
+          <p class="pl">Nowa wersja sklepu oparta na potrzebach klientek oraz narzędzie szycia na miarę, w którym klientka sama projektuje ubranie. Wymagania, analiza danych o użytkownikach, projekt funkcjonalny i nadzór nad wdrożeniem.</p>
+        <p class="en">A new version of the store based on customers' needs, plus a made-to-measure tool in which the customer designs her own garment. Requirements, user data analysis, functional design and supervision of development.</p>
+          <p class="role"><b><span class="pl">Jedyna UX designerka</span><span class="en">Sole UX designer</span></b><span class="pl">z klientem, grafikiem i programistami</span><span class="en">with the client, a graphic designer and developers</span></p>
+        </div>
+        <div class="gal n1">
+          <figure><img src="assets/projekt-aryton.jpg" alt="Patrizia Aryton: Strona główna sklepu" data-alt-en="Patrizia Aryton: Store homepage"><figcaption><span class="pl">Strona główna sklepu</span><span class="en">Store homepage</span></figcaption></figure>
+        </div>
+      </article>
+      <article>
+        <div class="info"><span class="i">03</span>
+          <h3>Inżynieria.com</h3><p class="kind"><span class="pl">Portal branżowy</span><span class="en">Industry portal</span></p>
+          <p class="pl">Portal informacyjny dla inżynierów, który uwzględnia potrzeby reklamowe wydawcy. Analiza konkurencji, architektura informacji, projekt funkcjonalny i badanie online z raportem wyników.</p>
+        <p class="en">A news portal for engineers that accounts for the publisher's advertising needs. Competitor analysis, information architecture, functional design and an online study with a results report.</p>
+          <p class="role"><b>UX designer</b><span class="pl">w parze z drugim UX designerem i grafikiem</span><span class="en">paired with a second UX designer and a graphic designer</span></p>
+        </div>
+        <div class="gal n3">
+          <figure><img src="assets/p-inzynieria-01.jpg" alt="Inżynieria.com: Makieta strony głównej" data-alt-en="Inżynieria.com: Homepage wireframe"><figcaption><span class="pl">Makieta strony głównej</span><span class="en">Homepage wireframe</span></figcaption></figure>
+          <figure><img src="assets/p-inzynieria-06.jpg" alt="Inżynieria.com: Makieta podstrony" data-alt-en="Inżynieria.com: Subpage wireframe"><figcaption><span class="pl">Makieta podstrony</span><span class="en">Subpage wireframe</span></figcaption></figure>
+          <figure><img src="assets/p-inzynieria-11.jpg" alt="Inżynieria.com: Makieta formularza w oknie" data-alt-en="Inżynieria.com: Wireframe of a form in a modal"><figcaption><span class="pl">Makieta formularza w oknie</span><span class="en">Wireframe of a form in a modal</span></figcaption></figure>
+        </div>
+      </article>
+      <article>
+        <div class="info"><span class="i">04</span>
+          <h3><span class="pl">Park Wodny Kraków</span><span class="en">Water Park Kraków</span></h3><p class="kind"><span class="pl">Serwisy www</span><span class="en">Websites</span></p>
+          <p class="pl">Przeprojektowanie serwisów Parku Wodnego i klubu wellness. Analiza danych o użytkownikach, projekty funkcjonalne obu serwisów, praca z grafikiem i nadzór nad wdrożeniem.</p>
+        <p class="en">A redesign of the Water Park and wellness club websites. User data analysis, functional designs for both sites, work with a graphic designer and supervision of development.</p>
+          <p class="role"><b><span class="pl">Jedyna UX designerka</span><span class="en">Sole UX designer</span></b><span class="pl">z klientem, grafikiem i programistami</span><span class="en">with the client, a graphic designer and developers</span></p>
+        </div>
+        <div class="gal n4">
+          <figure><img src="assets/p-park-wodny-01.jpg" alt="Park Wodny Kraków: Warianty strony głównej" data-alt-en="Park Wodny Kraków: Homepage variants"><figcaption><span class="pl">Warianty strony głównej</span><span class="en">Homepage variants</span></figcaption></figure>
+          <figure><img src="assets/p-park-wodny-05.jpg" alt="Park Wodny Kraków: Mapa atrakcji" data-alt-en="Park Wodny Kraków: Attractions map"><figcaption><span class="pl">Mapa atrakcji</span><span class="en">Attractions map</span></figcaption></figure>
+          <figure><img src="assets/p-park-wodny-03.jpg" alt="Park Wodny Kraków: Podstrona „Relaks”" data-alt-en="Park Wodny Kraków: The Relax subpage"><figcaption><span class="pl">Podstrona „Relaks”</span><span class="en">The Relax subpage</span></figcaption></figure>
+          <figure><img src="assets/p-park-wodny-07.jpg" alt="Park Wodny Kraków: Makiety i przepływ między ekranami" data-alt-en="Park Wodny Kraków: Wireframes and screen flow"><figcaption><span class="pl">Makiety i przepływ między ekranami</span><span class="en">Wireframes and screen flow</span></figcaption></figure>
+        </div>
+      </article>
+      <article>
+        <div class="info"><span class="i">05</span>
+          <h3>Saska</h3><p class="kind"><span class="pl">Księgarnia online · Szwecja</span><span class="en">Online bookstore · Sweden</span></p>
+          <p class="pl">Księgarnia internetowa na rynek szwedzki. Rozpoznanie tamtejszego rynku książki, mapa serwisu i projekt funkcjonalny najważniejszych widoków.</p>
+        <p class="en">An online bookstore for the Swedish market. Research into the local book market, a site map and a functional design of the key views.</p>
+          <p class="role"><b>UX designer</b><span class="pl">z drugim UX designerem, grafikami i programistami</span><span class="en">with a second UX designer, graphic designers and developers</span></p>
+        </div>
+        <div class="gal n4">
+          <figure><img src="assets/p-saska-01.jpg" alt="Saska: Mapa serwisu" data-alt-en="Saska: Site map"><figcaption><span class="pl">Mapa serwisu</span><span class="en">Site map</span></figcaption></figure>
+          <figure><img src="assets/p-saska-02.jpg" alt="Saska: Makieta strony głównej i wersji mobilnej" data-alt-en="Saska: Homepage and mobile wireframe"><figcaption><span class="pl">Makieta strony głównej i wersji mobilnej</span><span class="en">Homepage and mobile wireframe</span></figcaption></figure>
+          <figure><img src="assets/p-saska-04.jpg" alt="Saska: Makieta karty książki" data-alt-en="Saska: Book page wireframe"><figcaption><span class="pl">Makieta karty książki</span><span class="en">Book page wireframe</span></figcaption></figure>
+          <figure><img src="assets/p-saska-07.jpg" alt="Saska: Makieta koszyka" data-alt-en="Saska: Cart wireframe"><figcaption><span class="pl">Makieta koszyka</span><span class="en">Cart wireframe</span></figcaption></figure>
+        </div>
+      </article>
+      <article>
+        <div class="info"><span class="i">06</span>
+          <h3>Servus Comp</h3><p class="kind"><span class="pl">Sklep z serwerami</span><span class="en">Server store</span></p>
+          <p class="pl">Nowa strona główna, która pokazuje ofertę, przedstawia usługę analizy infrastruktury i od pierwszej chwili mówi, że to sklep internetowy.</p>
+        <p class="en">A new homepage that shows the range, presents the infrastructure analysis service and makes it clear from the first moment that this is an online store.</p>
+          <p class="role"><b><span class="pl">Jedyna UX designerka</span><span class="en">Sole UX designer</span></b><span class="pl">z klientem, grafikiem i programistami front-end</span><span class="en">with the client, a graphic designer and front-end developers</span></p>
+        </div>
+        <div class="gal n3">
+          <figure><img src="assets/p-servus-comp-01.jpg" alt="Servus Comp: Strona główna przed zmianą i po zmianie" data-alt-en="Servus Comp: Homepage before and after"><figcaption><span class="pl">Strona główna przed zmianą i po zmianie</span><span class="en">Homepage before and after</span></figcaption></figure>
+          <figure><img src="assets/p-servus-comp-02.jpg" alt="Servus Comp: Makieta konfiguratora serwera" data-alt-en="Servus Comp: Server configurator wireframe"><figcaption><span class="pl">Makieta konfiguratora serwera</span><span class="en">Server configurator wireframe</span></figcaption></figure>
+          <figure><img src="assets/p-servus-comp-03.jpg" alt="Servus Comp: Karta produktu" data-alt-en="Servus Comp: Product page"><figcaption><span class="pl">Karta produktu</span><span class="en">Product page</span></figcaption></figure>
+        </div>
+      </article>
+      <article>
+        <div class="info"><span class="i">07</span>
+          <h3>Galistra</h3><p class="kind"><span class="pl">Serwis firmowy · budownictwo</span><span class="en">Corporate site · construction</span></p>
+          <p class="pl">Serwis biura projektowego. Mapa strony, architektura informacji i projekt graficzny nastawiony na pozyskiwanie zapytań od klientów.</p>
+        <p class="en">A website for a design office. Site map, information architecture and a visual design focused on winning client enquiries.</p>
+          <p class="role"><b><span class="pl">UX i projekt graficzny</span><span class="en">UX and visual design</span></b><span class="pl">z klientem i programistą</span><span class="en">with the client and a developer</span></p>
+        </div>
+        <div class="gal n3">
+          <figure><img src="assets/p-galistra-01.jpg" alt="Galistra: Strona główna" data-alt-en="Galistra: Homepage"><figcaption><span class="pl">Strona główna</span><span class="en">Homepage</span></figcaption></figure>
+          <figure><img src="assets/p-galistra-04.jpg" alt="Galistra: Lista projektów" data-alt-en="Galistra: Project list"><figcaption><span class="pl">Lista projektów</span><span class="en">Project list</span></figcaption></figure>
+          <figure><img src="assets/p-galistra-06.jpg" alt="Galistra: Oferta" data-alt-en="Galistra: Offer"><figcaption><span class="pl">Oferta</span><span class="en">Offer</span></figcaption></figure>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="nextup"><div class="wrap"><a href="#pinezka"><span class="label"><span class="pl">Zobacz też</span><span class="en">See also</span></span><strong>Case study: Pinezka →</strong></a></div></section>
+</main>
+
+<style>
+.contact{background:var(--panel);color:var(--on-panel);padding:88px 0 40px}
+.contact .label{color:color-mix(in srgb,var(--on-panel) 62%,transparent)}
+.contact h2{font-size:clamp(40px,7vw,96px);line-height:.98;margin-top:18px;max-width:14ch}
+.contact h2 em{color:#ada3ff}
+.contact .links{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:56px;font-size:20px;font-weight:500}
+.contact .links .label{display:block;margin-bottom:6px}
+.contact small{display:block;margin-top:72px;font-size:14px;color:color-mix(in srgb,var(--on-panel) 55%,transparent)}
+</style>
+<footer class="contact" id="kontakt">
+  <div class="wrap">
+    <p class="label"><span class="pl">Kontakt</span><span class="en">Contact</span></p>
+    <h2><span class="pl">Porozmawiajmy o Twoim <em>produkcie</em></span><span class="en">Let's talk about your <em>product</em></span></h2>
+    <div class="links">
+      <div><span class="label">E-mail</span><a href="mailto:matras.magdalen@gmail.com">matras.magdalen@gmail.com</a></div>
+      <div><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/magdalena-pilch-90b42872/">linkedin.com/in/magdalena-pilch</a></div>
+    </div>
+    <small>© 2026 Magdalena Matras</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var pl=document.getElementById('lang-pl'),en=document.getElementById('lang-en');
+  var ALT={'pinezka-watek.png':'A lamp store page with a Pinezka thread open: an outlined headline, pins next to elements, a card with a summary and a three-person conversation, and the Comment and List bar at the bottom.','pinezka-nowy-komentarz.png':'Commenting mode: an outline around a product photo and a New comment box with Cancel and Send buttons.','pinezka-lista.png':'The list of comments for a domain: five rows with author, text and status badge, a Show closed switch and a Copy for AI button.','pinezka-eksport-ai.png':'An AI assistant window with the pasted thread export next to the list of comments.','pinezka-start.jpg':'Instructions in the sheet: Launch Pinezka in this sheet, about 2 minutes, six numbered steps with button names.','pinezka-sklep.png':'Chrome Web Store graphic: the Pinezka logo, a headline about team feedback pinned to the page and a view of the extension on a store page.','projekt-ingift.jpg':'Ingift store design: a list of t-shirt designs, a banner for the custom print creator and recommended gifts.','projekt-aryton.jpg':'The Patrizia Aryton store homepage with a spring sale banner and a category menu.','projekt-inzynieria.jpg':'The Inżynieria.com portal homepage with large article tiles and a list of latest news.','projekt-park-wodny.jpg':'The Water Park wellness club page with a menu, a headline and tiles for relaxation and fun.','projekt-saska.jpg':'A Swedish online bookstore with a search box and a book banner.','projekt-servus-comp.jpg':'The Servus Comp homepage: hardware categories, recommended servers and a free infrastructure analysis section.','projekt-galistra.jpg':'The Galistra design office website with a photo of a house, the offer and a quote.','projekt-visiting-lecturer.jpg':'Hands pointing at a laptop screen during a class.','projekt-wud-krk.jpg':'A WUD KRK conference poster in a display case, 28 November 2015.'};
+  var ARIA={'Tryb ciemny':'Dark mode','Widok':'View','Etapy procesu':'Process stages','Etapy':'Stages','Operatorzy':'Operators'};
+  var imgs=[].slice.call(document.images).filter(function(i){return i.id!=='lb-img'});imgs.forEach(function(i){i.setAttribute('data-alt-pl',i.alt)});
+  var labs=[].slice.call(document.querySelectorAll('[aria-label]')).filter(function(e){return ARIA[e.getAttribute('aria-label')]});labs.forEach(function(e){e.setAttribute('data-label-pl',e.getAttribute('aria-label'))});
+  function setLang(l,save){imgs.forEach(function(i){var f=(i.getAttribute('src')||'').split('/').pop();var e=i.getAttribute('data-alt-en')||ALT[f];i.alt=(l==='en'&&e)?e:i.getAttribute('data-alt-pl')});labs.forEach(function(e){var pl=e.getAttribute('data-label-pl');e.setAttribute('aria-label',l==='en'?ARIA[pl]:pl)});root.setAttribute('data-lang',l);root.setAttribute('lang',l);pl.setAttribute('aria-pressed',l==='pl');en.setAttribute('aria-pressed',l==='en');if(save){try{localStorage.setItem('mm-lang',l)}catch(e){}}}
+  var saved=null;try{saved=localStorage.getItem('mm-lang')}catch(e){}
+  if(saved==='en'||saved==='pl')setLang(saved,false);
+  pl.addEventListener('click',function(){setLang('pl',true)});
+  en.addEventListener('click',function(){setLang('en',true)});
+
+  var th=document.getElementById('theme'),mq=window.matchMedia('(prefers-color-scheme: dark)');
+  function isDark(){var a=root.getAttribute('data-theme');return a?a==='dark':mq.matches}
+  function paint(){th.setAttribute('aria-pressed',isDark())}
+  var st=null;try{st=localStorage.getItem('mm-theme')}catch(e){}
+  if(st==='dark'||st==='light')root.setAttribute('data-theme',st);
+  paint();
+  th.addEventListener('click',function(){var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('mm-theme',n)}catch(e){}paint()});
+  if(mq.addEventListener)mq.addEventListener('change',paint);
+  if(window.MutationObserver)new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:['data-theme']});
+
+  var views=['start','pinezka','projekty'];
+  function show(first){
+    var h=(location.hash||'').replace('#','');
+    var v=views.indexOf(h)>-1?h:'start';
+    views.forEach(function(n){document.getElementById('view-'+n).classList.toggle('on',n===v)});
+    document.querySelectorAll('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    var names={start:'',pinezka:'Case study: Pinezka · ',projekty:(root.getAttribute('data-lang')==='en'?'Other projects · ':'Inne projekty · ')};
+    document.title=names[v]+'Magdalena Matras portfolio';
+    if(!first){window.scrollTo(0,0);try{document.getElementById('view-'+v).focus({preventScroll:true})}catch(e){}}
+  }
+  window.addEventListener('hashchange',function(){show(false)});
+  document.getElementById('skip').addEventListener('click',function(e){e.preventDefault();var m=document.querySelector('.view.on');m.focus();m.scrollIntoView()});
+  show(true);
+
+  var btns=[].slice.call(document.querySelectorAll('.rail button[data-go]'));
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-go'));
+    var y=el.getBoundingClientRect().top+window.scrollY-72;
+    window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    try{el.focus({preventScroll:true})}catch(e){}
+  })});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){btns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-go')===e.target.id)})}})},{rootMargin:'-30% 0px -60% 0px'});
+    ['f1','f2','f3','f4','f5'].forEach(function(id){io.observe(document.getElementById(id))});
+  }
+})();
+</script>
+</body>
+</html>
