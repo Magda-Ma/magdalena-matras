@@ -99,8 +99,8 @@ main:focus,.phase:focus{outline:none}
     <h1 class="en">I design complex systems so that working with them feels <em>simple</em>.</h1>
     <div class="below">
       <div>
-        <p class="lead pl">Łączę badania, projektowanie interfejsów i pracę z AI. W Comarch projektuję systemy dla operatorów telekomunikacyjnych i prowadzę prace nad design systemem. Samodzielnie wymyśliłam i doprowadziłam do wydania Pinezkę, wtyczkę do zbierania uwag na żywych stronach.</p>
-        <p class="lead en">I combine research, interface design and work with AI. At Comarch I design systems for telecom operators and lead the work on a design system. On my own I came up with and shipped Pinezka, an extension for collecting feedback on live pages.</p>
+        <p class="lead pl">Lubię trudne produkty: takie, w których jest dużo danych, wiele ról i mało miejsca na błąd. W Comarch projektuję systemy dla operatorów telekomunikacyjnych i prowadzę design system. Z pomocą AI stworzyłam też Pinezkę, wtyczkę do Chrome dostępną w Chrome Web Store.</p>
+        <p class="lead en">I like hard products: the ones with a lot of data, many roles and little room for error. At Comarch I design systems for telecom operators and lead the design system. With the help of AI I also created Pinezka, a Chrome extension available in the Chrome Web Store.</p>
       </div>
       <dl class="facts">
         <div><dt><span class="pl">Obecnie</span><span class="en">Currently</span></dt><dd>UX Designer, Comarch</dd></div>
@@ -921,7 +921,17 @@ pre.export .k{color:#ada3ff}pre.export .c{color:#8c8ca3}
 <style>
 .older{padding:0 0 96px}
 .older .sec-head{margin-bottom:24px}
-.older .then{margin:0 0 32px;padding:16px 20px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;font-size:16px;color:var(--muted);max-width:76ch}
+.older .then{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}
+.older .then>div{border:1px solid var(--line);border-radius:20px;padding:24px 26px;display:grid;gap:8px;align-content:start;background:var(--surface)}
+.older .then>div.now{background:var(--accent-soft);border-color:transparent}
+.samebar{display:grid;grid-template-columns:minmax(0,1fr);padding:22px 0;margin:8px 0 14px;border-bottom:2px solid var(--ink)}
+.samebar .big{font-size:22px;line-height:1.3;font-weight:500;letter-spacing:-.015em;max-width:none}
+@media (max-width:820px){.samebar{grid-template-columns:minmax(0,1fr);gap:8px}}
+.older .then h3{font-size:22px;line-height:1.15}
+.older .then p:not(.label){font-size:16px;color:var(--muted)}
+.older .then a{color:var(--accent-ink);font-weight:600}
+.older .thennote{font-size:14.5px;color:var(--muted);margin:0 0 32px}
+@media (max-width:820px){.older .then{grid-template-columns:minmax(0,1fr)}}
 .rows{display:grid;gap:0}
 .rows article{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;padding:56px 0;border-top:1px solid var(--line);align-items:start}
 .rows .info{display:grid;gap:14px;align-content:start;position:sticky;top:96px}
@@ -946,8 +956,20 @@ pre.export .k{color:#ada3ff}pre.export .c{color:#8c8ca3}
       <p class="label">02 · <span class="pl">Projekty komercyjne · 2017</span><span class="en">Commercial projects · 2017</span></p>
       <h2><span class="pl">Sklepy, platformy i serwisy <em>firmowe</em></span><span class="en">Stores, platforms and <em>corporate</em> sites</span></h2>
     </div>
-    <p class="then pl">To projekty z 2017 roku. Serwisy były od tego czasu rozwijane i zmieniane przez kolejne zespoły, dlatego dzisiaj mogą wyglądać inaczej. Opisuję zakres i efekty mojej pracy z tamtego okresu.</p>
-    <p class="then en">These projects date from 2017. The sites have since been developed and changed by other teams, so they may look different today. I describe the scope and results of my work at that time.</p>
+    <div class="then">
+      <div><p class="label">2017</p><h3><span class="pl">Wtedy: czarno-białe makiety</span><span class="en">Then: black-and-white wireframes</span></h3>
+        <p class="pl">Projektant oddawał statyczne makiety, a działającą stronę budował z nich ktoś inny. Tak powstały poniższe projekty.</p>
+        <p class="en">A designer handed over static wireframes and someone else built the working site from them. The projects below were made this way.</p></div>
+      <div class="now"><p class="label">2026</p><h3><span class="pl">Dziś: działające ekrany z AI</span><span class="en">Today: working screens with AI</span></h3>
+        <p class="pl">Z pomocą AI projektuję od razu prawdziwy, działający interfejs. Tak powstała <a href="#pinezka">Pinezka</a>.</p>
+        <p class="en">With AI I design a real, working interface straight away. This is how <a href="#pinezka">Pinezka</a> was made.</p></div>
+    </div>
+    <div class="samebar">
+      <p class="big pl">Proces jest ten sam: zrozumieć ludzi i problem, zaprojektować, sprawdzić. Teraz AI pozwala przejść go szybciej.</p>
+      <p class="big en">The process is the same: understand people and the problem, design, test. Now AI lets me go through it faster.</p>
+    </div>
+    <p class="thennote pl">Serwisy z 2017 roku były od tego czasu zmieniane przez kolejne zespoły, więc dziś na pewno wyglądają zupełnie inaczej.</p>
+    <p class="thennote en">The 2017 sites have since been changed by other teams, so today they certainly look completely different.</p>
     <div class="rows">
       <article>
         <div class="info"><span class="i">01</span>
