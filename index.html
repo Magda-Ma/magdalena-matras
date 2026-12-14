@@ -178,22 +178,30 @@ main:focus,.phase:focus{outline:none}
 .cols3 h3{font-size:22px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
 .cols3 ul{list-style:none;margin:0;padding:0}
 .cols3 li{padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
-.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:64px}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0 0 64px}
 .cert{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:10px;align-content:start}
 .cert h3{font-size:24px;line-height:1.15}
 .cert p{color:var(--muted);font-size:15.5px}
-.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:64px}
 .side div{padding:22px 0;display:grid;gap:6px;align-content:start}
 .side h3{font-size:19px}
 .side img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-bottom:12px}
 .side p{color:var(--muted);font-size:15.5px}
-@media (max-width:820px){.sec-head,.cols3,.certs,.side{grid-template-columns:minmax(0,1fr);gap:24px}.about{padding:56px 0}}
+@media (max-width:820px){.sec-head,.cols3,.certs,.side{grid-template-columns:minmax(0,1fr);gap:24px}.about{padding:56px 0}.certs{margin-bottom:44px}.side{margin-top:44px}}
 </style>
 <section class="about">
   <div class="wrap">
     <div class="sec-head">
       <p class="label"><span class="pl">Umiejętności</span><span class="en">Skills</span></p>
       <h2><span class="pl">UX, UI i AI w <em>jednym</em> procesie</span><span class="en">UX, UI and AI in <em>one</em> process</span></h2>
+    </div>
+    <div class="certs">
+      <div class="cert"><p class="label">Google Cloud – <span class="pl">certyfikat</span><span class="en">certification</span></p><h3>Generative AI Leader</h3>
+        <p class="pl">Podstawy generatywnej AI, sposoby poprawiania jakości odpowiedzi modeli i strategia wdrażania AI w firmie.</p>
+        <p class="en">Foundations of generative AI, ways to improve model output and the strategy of adopting AI in a company.</p></div>
+      <div class="cert"><p class="label">Symetria Academy – <span class="pl">certyfikat</span><span class="en">certificate</span></p><h3>Supercharge: AI + UX Skills for Product Makers</h3>
+        <p class="pl">Program o tym, jak AI wzmacnia proces projektowy na kolejnych etapach pracy nad produktem.</p>
+        <p class="en">A programme on how AI strengthens the design process at each stage of product work.</p></div>
     </div>
     <div class="cols3">
       <div><h3>UX</h3><ul>
@@ -217,14 +225,6 @@ main:focus,.phase:focus{outline:none}
         <li><span class="pl">Prywatność danych przy pracy z AI</span><span class="en">Data privacy when working with AI</span></li>
         <li><span class="pl">Strategia wdrażania AI w zespole</span><span class="en">Strategy for adopting AI in a team</span></li>
       </ul></div>
-    </div>
-    <div class="certs">
-      <div class="cert"><p class="label">Google Cloud – <span class="pl">certyfikat</span><span class="en">certification</span></p><h3>Generative AI Leader</h3>
-        <p class="pl">Podstawy generatywnej AI, sposoby poprawiania jakości odpowiedzi modeli i strategia wdrażania AI w firmie.</p>
-        <p class="en">Foundations of generative AI, ways to improve model output and the strategy of adopting AI in a company.</p></div>
-      <div class="cert"><p class="label">Symetria Academy – <span class="pl">certyfikat</span><span class="en">certificate</span></p><h3>Supercharge: AI + UX Skills for Product Makers</h3>
-        <p class="pl">Program o tym, jak AI wzmacnia proces projektowy na kolejnych etapach pracy nad produktem.</p>
-        <p class="en">A programme on how AI strengthens the design process at each stage of product work.</p></div>
     </div>
     <div class="side">
       <div><img src="assets/projekt-visiting-lecturer.jpg" alt="Dłonie wskazujące ekran laptopa podczas zajęć."><p class="label">2019</p><h3><span class="pl">Wykładowczyni gościnna na AGH</span><span class="en">Visiting lecturer at AGH</span></h3>
