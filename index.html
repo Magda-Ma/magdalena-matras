@@ -92,7 +92,7 @@ main:focus,.phase:focus{outline:none}
 <main class="view on" id="view-start" tabindex="-1">
 <style>
 .hero{padding:96px 0 72px}
-.hero h1{font-size:clamp(42px,7vw,92px);line-height:1;max-width:16ch;margin:0}
+.hero h1{font-size:clamp(40px,6vw,80px);line-height:1;max-width:16ch;margin:0}
 .hero .me{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 0 28px;box-shadow:0 0 0 4px var(--surface),0 0 0 5px var(--line)}
 @media (max-width:700px){.hero .me{width:72px;height:72px;margin-bottom:20px}}
 .hero .below{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;margin-top:40px;align-items:start}
@@ -257,8 +257,10 @@ main:focus,.phase:focus{outline:none}
 <!-- ===================== PINEZKA ===================== -->
 <main class="view" id="view-pinezka" tabindex="-1">
 <style>
-.cs-hero{padding:48px 0 40px}
-.cs-hero h1{font-size:clamp(48px,7.4vw,104px);line-height:.95;margin:0}
+.cs-hero{padding:56px 0 40px}
+.cs-hero h1{font-size:clamp(40px,6vw,80px);line-height:1;margin:0}
+.cs-hero h1.wide-h{max-width:20ch;margin:18px 0 20px}
+.cs-hero h1.wide-h+.row .sub{margin-top:0}
 .cs-hero .sub{font-size:clamp(21px,2.4vw,28px);line-height:1.3;letter-spacing:-.015em;max-width:28ch;margin-top:24px;font-weight:500}
 .cs-hero .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;margin-top:8px}
 .top-result{margin:56px 0 0;display:grid;gap:16px}
@@ -316,10 +318,10 @@ main:focus,.phase:focus{outline:none}
 </style>
 <section class="cs-hero">
   <div class="wrap">
-    <p class="label"><span class="pl">Studium przypadku</span><span class="en">Case study</span></p>
     <div class="row">
       <div class="intro">
-        <h1>Pinezka</h1>
+        <p class="label"><span class="pl">Studium przypadku</span><span class="en">Case study</span></p>
+        <h1 class="wide-h"><span class="pl">Pinezka, uwagi zespołu przypięte do <em>strony</em></span><span class="en">Pinezka, team feedback pinned to the <em>page</em></span></h1>
         <p class="sub pl">Wtyczka do Chrome, która przypina uwagi zespołu do elementów żywej strony.</p>
         <p class="sub en">A Chrome extension that pins team feedback to elements of a live page.</p>
         <dl class="facts intro-facts">
@@ -336,6 +338,11 @@ main:focus,.phase:focus{outline:none}
       <figcaption class="cmp-note"><span class="sw2" aria-hidden="true"></span><span class="pl">Przesuń suwak, żeby porównać motyw jasny i ciemny wtyczki.</span><span class="en">Drag the slider to compare the light and dark theme of the extension.</span></figcaption>
       </figure>
     </div>
+  </div>
+</section>
+
+<section class="cs-band">
+  <div class="wrap">
     <div class="top-result">
     <p class="label"><span class="pl">Efekt na dziś</span><span class="en">Results so far</span></p>
     <div class="result">
@@ -1099,7 +1106,8 @@ th[aria-sort="ascending"] .al-sort svg{transform:rotate(180deg)}
 .al mark{background:color-mix(in srgb,#f5c518 45%,transparent)}
 @container al (max-width:720px){.al tbody td[data-l]::before{font:400 11.5px/1.5 var(--sans);letter-spacing:0;text-transform:none}.al-views .al-save{margin-left:0}}
 .al-hero .row{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
-.al-hero h1{font-size:clamp(36px,4.2vw,56px);line-height:1.02;max-width:15ch}
+.al-hero h1{font-size:clamp(40px,6vw,80px);line-height:1;max-width:20ch;margin:18px 0 20px}
+.al-hero .sub{margin-top:0}
 .al-hero .sub{max-width:30ch}
 .al-hero .intro-facts div{grid-template-columns:96px minmax(0,1fr)}
 .try{padding:64px 0 88px;border-top:1px solid var(--line);margin-top:24px;background:linear-gradient(var(--surface),var(--bg) 420px)}
@@ -1150,9 +1158,9 @@ th[aria-sort="ascending"] .al-sort svg{transform:rotate(180deg)}
 </style>
 <section class="cs-hero al-hero">
   <div class="wrap">
-    <p class="label"><span class="pl">Koncepcja</span><span class="en">Concept</span></p>
     <div class="row">
       <div class="intro">
+        <p class="label"><span class="pl">Koncepcja</span><span class="en">Concept</span></p>
         <h1><span class="pl">Tabela alarmów, w której widać <em>przyczynę</em></span><span class="en">An alarm table that shows the <em>cause</em></span></h1>
         <p class="sub pl">Ekran dla operatora sieci, który po awarii dostaje naraz dziesiątki alarmów i musi szybko znaleźć ten właściwy.</p>
         <p class="sub en">A screen for a network operator who gets dozens of alarms at once after a failure and has to find the right one fast.</p>
@@ -1163,6 +1171,7 @@ th[aria-sort="ascending"] .al-sort svg{transform:rotate(180deg)}
       </dl>
       </div>
       <figure class="browser al-fig">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="url"><span class="pl">prototyp – alarmy sieci</span><span class="en">prototype – network alarms</span></span></div>
         <div class="shotwrap">
           <div class="cmp" style="--p:50%"><div class="cmp-l"><img class="main" src="assets/alarmy-jasny.jpg" width="2080" height="1600" alt="Prototyp tabeli alarmów w trybie jasnym, kafle ważności, wykres ostatniej godziny, filtry i lista alarmów pogrupowana według przyczyny." data-alt-en="The alarm table prototype in light mode, severity tiles, a chart of the last hour, filters and a list of alarms grouped by cause."></div><div class="cmp-d"><img class="main" src="assets/alarmy-ciemny.jpg" width="2080" height="1600" alt="Ten sam ekran w trybie ciemnym." data-alt-en="The same screen in dark mode."></div><div class="cmp-h" aria-hidden="true"><span></span></div><input type="range" min="0" max="100" value="50" step="1" aria-label="Porównaj motyw jasny i ciemny"></div>
         </div>
@@ -1310,8 +1319,8 @@ th[aria-sort="ascending"] .al-sort svg{transform:rotate(180deg)}
 .cx-theme{container-type:inline-size}
 @container (max-width:360px){.cx-theme .cx-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}}
 @media (max-width:960px){.pj-body>.wrap{grid-template-columns:minmax(0,1fr);gap:0}}
-.pr-hero{padding:72px 0 56px}
-.pr-hero h1{font-size:clamp(44px,7vw,92px);line-height:.98;margin-top:18px;max-width:14ch}
+.pr-hero{padding:56px 0 56px}
+.pr-hero h1{font-size:clamp(40px,6vw,80px);line-height:1;margin-top:18px;max-width:14ch}
 .pr-hero p.lead{font-size:21px;line-height:1.5;margin-top:28px;color:var(--muted)}
 .com{background:var(--panel);color:var(--on-panel);border-radius:28px;padding:clamp(24px,5vw,64px);display:grid;gap:56px}
 .com .label{color:color-mix(in srgb,var(--on-panel) 62%,transparent)}
@@ -1395,6 +1404,11 @@ th[aria-sort="ascending"] .al-sort svg{transform:rotate(180deg)}
     <h1><span class="pl">Od sieci 5G po sklep z <em>koszulkami</em></span><span class="en">From 5G networks to a <em>t-shirt</em> store</span></h1>
     <p class="lead pl">Systemy dla operatorów telekomunikacyjnych w Comarch oraz sklepy, platformy i serwisy firmowe z wcześniejszych lat.</p>
     <p class="lead en">Systems for telecom operators at Comarch, plus stores, platforms and corporate sites from earlier years.</p>
+  </div>
+</section>
+
+<section class="cs-band pr-band">
+  <div class="wrap">
     <div class="intro-ai">
     <div class="then">
       <div><p class="label">2017</p><h2><span class="pl">Wtedy czarno-białe makiety</span><span class="en">Then, black-and-white wireframes</span></h2>
@@ -1716,7 +1730,6 @@ th[aria-sort="ascending"] .al-sort svg{transform:rotate(180deg)}
   .prail button[data-go]{flex:0 0 30px;font-size:12.5px}
   .prail button[data-go] i{font-size:11.5px}
   .prail button.on{flex:1 1 auto;padding:0 8px}
-  .prail button.on i{display:none}
   .prail button.on span{overflow:hidden;text-overflow:ellipsis}
   .phase{padding:40px 0;gap:36px}
   .hmw{padding-left:16px;max-width:none}
@@ -1795,7 +1808,7 @@ table.m td:last-child{white-space:normal}
   .prail button.on{flex:1 1 auto;padding:0 12px}
 }
 @media (max-width:380px){
-  .hero h1{font-size:36px}.cs-hero h1{font-size:44px}.pr-hero h1{font-size:38px}
+  .hero h1,.cs-hero h1,.pr-hero h1,.al-hero h1{font-size:38px}
   .cx-row{gap:14px 8px}
   .rail{gap:4px}
   .rail button{flex-basis:34px;font-size:13px;gap:6px}
@@ -1803,6 +1816,37 @@ table.m td:last-child{white-space:normal}
   .prail button[data-go]{flex-basis:26px}
   .rail button.on{padding:0 8px}
 }
+
+/* nagłówki podstron: ten sam odstęp i ten sam styl podtytułu */
+.hero h1,.pr-hero h1,.cs-hero h1.wide-h,.al-hero h1{margin-bottom:0}
+.hero .below{margin-top:0}
+.hero .lead,.pr-hero p.lead,.cs-hero .sub,.al-hero .sub{font-size:22px;line-height:1.5;font-weight:400;letter-spacing:0;color:var(--muted);max-width:58ch;margin-top:20px}
+.cs-hero .row{margin-top:40px;align-items:center}
+.cs-hero .intro-facts{margin-top:0}
+@media (max-width:700px){.hero .lead,.pr-hero p.lead,.cs-hero .sub,.al-hero .sub{font-size:18px;margin-top:16px}.cs-hero .row{margin-top:28px}}
+
+/* podstrony: tytuł i podtytuł mniejsze niż na stronie Start */
+.cs-hero h1,.cs-hero h1.wide-h,.al-hero h1,.pr-hero h1{font-size:clamp(32px,3.7vw,48px);line-height:1.06;max-width:22ch}
+.pr-hero p.lead,.cs-hero .sub,.al-hero .sub{font-size:19px;margin-top:16px}
+@media (max-width:700px){.cs-hero h1,.cs-hero h1.wide-h,.al-hero h1,.pr-hero h1{font-size:32px}.pr-hero p.lead,.cs-hero .sub,.al-hero .sub{font-size:17px;margin-top:14px}}
+
+/* case studies: tytuł i podtytuł obok grafiki */
+.cs-hero .row{margin-top:0;align-items:center}
+.cs-hero .intro h1,.cs-hero .intro h1.wide-h{margin:18px 0 0;max-width:none}
+.cs-hero .intro .sub{max-width:none}
+.cs-hero .intro .intro-facts{margin-top:32px}
+@media (max-width:700px){.cs-hero .intro .intro-facts{margin-top:24px}}
+
+/* case study: nagłówek oddzielony od treści jaśniejszym pasem, jak w koncepcji tabeli */
+.cs-band{padding:64px 0 56px;border-top:1px solid var(--line);margin-top:24px;background:linear-gradient(var(--surface),var(--bg) 420px)}
+.cs-band .top-result{margin-top:0}
+.cs-hero{padding-bottom:40px}
+@media (max-width:700px){.cs-band{padding:40px 0 40px;margin-top:8px}}
+
+.pr-band .intro-ai{margin-top:0}
+.pr-hero{padding-bottom:40px}
+.pr-band{padding-bottom:64px}
+
 </style>
 
 <script>
@@ -1869,8 +1913,15 @@ table.m td:last-child{white-space:normal}
     function mark(id){bs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-go')===id)});
       if(rl.classList.contains('prail')){var i=bs.map(function(b){return b.getAttribute('data-go')}).indexOf(id);if(i>-1){pcur.textContent=('0'+(i+1)).slice(-2)+' / 0'+bs.length+' – '+bs[i].querySelector('span').textContent;pprev.disabled=i===0;pnext.disabled=i===bs.length-1;rl.setAttribute('data-i',i)}}}
     bs.forEach(function(b){b.addEventListener('click',function(){mark(b.getAttribute('data-go'));goTo(b.getAttribute('data-go'),rl)})});
-    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(Date.now()<lock)return;es.forEach(function(e){if(e.isIntersecting)mark(e.target.id)})},{rootMargin:'-15% 0px -55% 0px'});
-      bs.forEach(function(b){io.observe(document.getElementById(b.getAttribute('data-go')))})}
+    var secs=bs.map(function(b){return document.getElementById(b.getAttribute('data-go'))}),tick=false;
+    function spy(){tick=false;if(Date.now()<lock||!rl.offsetParent)return;
+      var off=hdr.offsetHeight+(getComputedStyle(rl).position==='sticky'&&window.innerWidth<=960?rl.offsetHeight:0)+48,cur=secs[0];
+      for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=off)cur=secs[i]}
+      if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4&&secs[secs.length-1].getBoundingClientRect().top<window.innerHeight)cur=secs[secs.length-1];
+      mark(cur.id)}
+    function req(){if(!tick){tick=true;requestAnimationFrame(spy)}}
+    window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);window.addEventListener('hashchange',function(){setTimeout(spy,60)});
+    if('onscrollend' in window)window.addEventListener('scrollend',function(){setTimeout(spy,0)});setTimeout(spy,0);
     if(rl.classList.contains('prail')){mark('p0');
       pprev.addEventListener('click',function(){var i=+rl.getAttribute('data-i');if(i>0){var id=bs[i-1].getAttribute('data-go');mark(id);goTo(id,rl)}});
       pnext.addEventListener('click',function(){var i=+rl.getAttribute('data-i');if(i<bs.length-1){var id=bs[i+1].getAttribute('data-go');mark(id);goTo(id,rl)}});}
