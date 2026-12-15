@@ -266,14 +266,18 @@ main:focus,.phase:focus{outline:none}
 .cmp-d{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p))}
 .cmp-h{position:absolute;top:0;bottom:0;left:var(--p);width:0;pointer-events:none}
 .cmp-h::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,20,.18),0 0 12px rgba(17,17,20,.25)}
-.cmp-h span{position:absolute;top:50%;left:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(17,17,20,.3),0 0 0 1px rgba(17,17,20,.08)}
+.cmp-h span{position:absolute;top:50%;left:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(17,17,20,.3),0 0 0 1px rgba(17,17,20,.08)}
 .cmp-h span::before,.cmp-h span::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-4px;border:solid #16161d;border-width:0 0 2px 2px}
 .cmp-h span::before{left:9px;transform:rotate(45deg)}
 .cmp-h span::after{right:9px;transform:rotate(-135deg)}
 .cmp-tag{position:absolute;top:10px;font:600 12px/1 var(--sans,inherit);padding:6px 9px;border-radius:999px;pointer-events:none;transition:opacity .2s}
 .cmp-tag.l{left:10px;background:#fff;color:#16161d;box-shadow:0 0 0 1px rgba(17,17,20,.1)}
 .cmp-tag.d{right:10px;background:#1a1a21;color:#f3f3f7}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.cmp{cursor:ew-resize}
+.cmp input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
+.cmp img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.cmp.drag .cmp-h span{transform:scale(1.08)}
+.cmp-h span{transition:transform .15s}
 .cmp input:focus-visible+*,.cmp:has(input:focus-visible) .cmp-h span{outline:3px solid var(--accent);outline-offset:3px}
 .cmp.moved .cmp-tag{opacity:.9}
 .shotwrap .cmp-l,.shotwrap .cmp-d{overflow:hidden}
@@ -1320,7 +1324,16 @@ pre.export .k{color:#ada3ff}pre.export .c{color:#8c8ca3}
 </script>
 
 <script>
-(function(){[].forEach.call(document.querySelectorAll('.cmp'),function(c){var r=c.querySelector('input');function u(){c.style.setProperty('--p',r.value+'%');var pl=document.documentElement.getAttribute('data-lang')==='en';r.setAttribute('aria-valuetext',(pl?'Dark from ':'Ciemny od ')+r.value+'%')}r.addEventListener('input',u);u()})})();
+(function(){[].forEach.call(document.querySelectorAll('.cmp'),function(c){var r=c.querySelector('input');
+function set(v){v=Math.max(0,Math.min(100,v));r.value=Math.round(v);c.style.setProperty('--p',v+'%');var en=document.documentElement.getAttribute('data-lang')==='en';r.setAttribute('aria-valuetext',(en?'Dark from ':'Ciemny od ')+Math.round(v)+'%')}
+function at(x){var b=c.getBoundingClientRect();set((x-b.left)/b.width*100)}
+r.addEventListener('input',function(){set(+r.value)});
+var id=null,sx=0,sy=0,on=false;
+c.addEventListener('pointerdown',function(e){if(e.button>0)return;id=e.pointerId;sx=e.clientX;sy=e.clientY;on=e.pointerType==='mouse';if(on){at(e.clientX);c.classList.add('drag');try{c.setPointerCapture(id)}catch(_){}e.preventDefault()}});
+c.addEventListener('pointermove',function(e){if(e.pointerId!==id)return;if(!on){var dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dx>6&&dx>dy){on=true;c.classList.add('drag');try{c.setPointerCapture(id)}catch(_){}}else if(dy>10){id=null;return}else return}at(e.clientX)});
+function end(e){if(e.pointerId!==id)return;if(!on&&e.type==='pointerup'&&Math.abs(e.clientX-sx)<6&&Math.abs(e.clientY-sy)<6)at(e.clientX);id=null;on=false;c.classList.remove('drag')}
+c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+set(+r.value)})})();
 </script>
 </body>
 </html>
