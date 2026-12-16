@@ -914,6 +914,8 @@ th[aria-sort="ascending"] .al-sort svg{transform:rotate(180deg)}
 .al.dense .al-icon{height:26px}
 .al.h-dev .c-dev,.al.h-loc .c-loc,.al.h-tech .c-tech,.al.h-time .c-time,.al.h-st .c-st{display:none!important}
 .al-ddsort{display:none}
+.al-ft{display:none}
+.al-fg{display:contents}
 /* szczegóły */
 .al-main{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line)}
 .al-main .al-tw{border-top:0}
@@ -955,6 +957,9 @@ th[aria-sort="ascending"] .al-sort svg{transform:rotate(180deg)}
 .al-tl li:not(:last-child) i::after{content:"";position:absolute;left:4px;top:12px;width:2px;height:26px;background:var(--line)}
 .al-det footer{display:flex;gap:10px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line)}
 @container al (max-width:1000px){
+.al-fg{display:flex;flex:1 1 100%;gap:8px}
+.al-fg .al-dd{flex:1 1 0;min-width:0}
+.al-fg .al-pill{width:100%;justify-content:space-between}
 .al.dense .c-time small{display:none}
 .al-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
 .al-histc{grid-column:1/-1}
@@ -969,11 +974,23 @@ th[aria-sort="ascending"] .al-sort svg{transform:rotate(180deg)}
 .al-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 .al-kpi .n{font-size:24px}
 .al-opts{margin-left:0;width:100%;justify-content:space-between}
-.al-search{flex-basis:100%}
-.al-ddsort{display:block}
-.al-dd.open{flex:1 1 100%;order:9}
+.al-tools{gap:8px}
+.al-search{flex:1 1 100%;order:1}
+.al-tools>.al-dd[data-dd="view"]{order:2;flex:1.45 1 0;min-width:0}
+.al-tools>.al-dd .al-pill,.al-ft{padding:0 8px 0 10px;gap:4px}
+.al-vpill small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.al-ft{display:inline-flex;order:3;flex:1.25 1 0;min-width:0;justify-content:space-between}
+.al-ddsort{display:block;order:4;flex:1.05 1 0;min-width:0}
+.al-tools>.al-dd .al-pill{width:100%;justify-content:space-between;min-width:0}
+.al-tools>.al-dd .al-pill span,.al-ft span{overflow:hidden;text-overflow:ellipsis}
+.al-fg{order:6;display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 1 100%}
+.al-fg[data-open="false"]{display:none}
+.al-tools>.al-dd.open{flex:1 1 100%;order:5}
+.al-fg .al-dd.open{grid-column:1/-1}
 .al-dd.open .al-pop{position:static;box-shadow:none;border:1px solid var(--line);margin-top:8px;min-width:0}
-.al-dd.open .al-pill{width:100%;justify-content:space-between}
+#al-p-view{min-width:0}
+.al-bulk p{flex:1 1 100%;margin:0}
+.al-bulk .al-btn{flex:1 1 0;padding:0 10px;white-space:nowrap}
 .al table,.al tbody,.al tr,.al td{display:block}
 .al thead{display:none}
 .al-selall{display:flex!important;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid var(--line);font-weight:600}
@@ -2108,10 +2125,11 @@ ddHtml('cols',t('cols'),[['dev',t('h_dev')],['loc',t('h_loc')],['tech',t('h_tech
 '<div class="al-kpis" role="group" aria-label="'+esc(t('sev'))+'">'+SEVS.map(function(k){return'<button type="button" class="al-kpi s-'+k+'" data-sev="'+k+'"><span class="l">'+IC[k]+esc(t(k))+'</span><span class="n"></span><span class="bar"><i></i></span></button>'}).join('')+
 '<div class="al-histc"><p class="l"><span>'+esc(t('lasth'))+'</span><span id="al-peak"></span></p><div class="al-hist" id="al-hist" aria-hidden="true"></div><div class="al-axis" aria-hidden="true"><span>'+clk(60)+'</span><span>'+clk(30)+'</span><span>'+esc(t('now'))+'</span></div></div></div>'+
 '<div class="al-tools"><div class="al-dd" data-dd="view"><button type="button" class="al-pill al-vpill" data-ddbtn="view" aria-expanded="false" aria-controls="al-p-view"><small>'+esc(t('view1'))+'</small><span id="al-vname"></span>'+IC.down+'</button><div class="al-pop" id="al-p-view" role="group" aria-label="'+esc(t('views'))+'" hidden></div></div><div class="al-search">'+IC.find+'<label class="sr" for="al-q">'+esc(t('search'))+'</label><input type="search" id="al-q" autocomplete="off" placeholder="'+esc(t('search_ph'))+'" value="'+esc(S.q)+'"><button type="button" class="al-qx" id="al-qx" aria-label="'+esc(t('clearq'))+'" hidden>'+IC.x+'</button></div>'+
-ddHtml('st',t('status'),STS.map(function(k){return[k,t(k),1]}),'checkbox')+
+'<button type="button" class="al-pill al-ft" id="al-ft" aria-expanded="'+!!S.fopen+'" aria-controls="al-fg"><span>'+esc(t('filters'))+'</span> <b hidden></b>'+IC.down+'</button>'+
+'<div class="al-fg" id="al-fg" data-open="'+!!S.fopen+'">'+ddHtml('st',t('status'),STS.map(function(k){return[k,t(k),1]}),'checkbox')+
 ddHtml('reg',t('region'),Object.keys(REG).map(function(k){return[k,REG[k][li()],1]}),'checkbox')+
 ddHtml('tech',t('tech'),Object.keys(TECH).map(function(k){return[k,tech(k),1]}),'checkbox','r')+
-ddHtml('time',t('time'),[[0,t('t_all')],[60,t('t_60')],[15,t('t_15')]],'radio','r')+
+ddHtml('time',t('time'),[[0,t('t_all')],[60,t('t_60')],[15,t('t_15')]],'radio','r')+'</div>'+
 ddHtml('sort',t('sortby'),[['sev:desc',t('s_sev')],['time:desc',t('s_new')],['time:asc',t('s_old')],['name:asc',t('s_name')],['dev:asc',t('s_dev')],['loc:asc',t('s_loc')]],'radio','r al-ddsort')+'</div>'+
 '<div class="al-sum"><p class="al-count" id="al-count" role="status" tabindex="-1"></p><div class="al-active" id="al-active"></div></div><p class="sr" role="status" id="al-live"></p>'+
 '<div class="al-main"><div class="al-tw"><label class="al-selall"><input type="checkbox" data-all="1"> <span>'+esc(t('selall'))+'</span></label>'+
@@ -2165,6 +2183,7 @@ var sp=b.querySelector('span');sp.textContent=sp.getAttribute('data-l')+(d==='ti
 var tags=tagsList();
 $('#al-active').innerHTML=tags.map(function(g){return'<span class="al-tag"><small>'+esc(g[3])+'</small>'+esc(g[2])+'<button type="button" data-rm="'+g[0]+'" data-v="'+g[1]+'" aria-label="'+esc(t('rm')+' '+g[3]+' '+g[2])+'">'+IC.x+'</button></span>'}).join('')+(tags.length?'<button type="button" class="al-link" data-clear="1">'+esc(t('clear'))+'</button>':'');
 if($('#al-q').value!==S.q)$('#al-q').value=S.q;$('#al-qx').hidden=!S.q;
+var nf=tags.length-(S.q.trim()?1:0)-keys(S.sev).length,fb=$('#al-ft b');fb.hidden=!nf;fb.innerHTML=nf+'<span class="sr"> '+esc(t('chosen'))+'</span>';$('#al-ft').classList.toggle('act',!!nf);
 $$('th[data-col]').forEach(function(h){if(h.getAttribute('data-col')===S.sort)h.setAttribute('aria-sort',S.dir==='asc'?'ascending':'descending');else h.removeAttribute('aria-sort')});
 $('#al-foot').innerHTML=(top.length>S.limit?'<button type="button" class="al-btn line" data-more="1" data-k="more">'+esc(t('more'))+' '+Math.min(15,top.length-S.limit)+'</button>':'')+(top.length?'<span>'+Math.min(S.limit,top.length)+' '+t('of')+' '+top.length+'</span>':'');
 bulk();
@@ -2211,7 +2230,8 @@ document.addEventListener('fullscreenchange',function(){fsB.classList.toggle('on
 
 /* ---------- zdarzenia ---------- */
 host.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!host.contains(b))return;var d=function(k){return b.getAttribute('data-'+k)};
-if(d('ddbtn')){var k=d('ddbtn');dd(S.dd===k?null:k);if(!S.dd)b.focus({preventScroll:true})}
+if(b.id==='al-ft'){S.fopen=!S.fopen;b.setAttribute('aria-expanded',S.fopen);$('#al-fg').setAttribute('data-open',S.fopen);if(!S.fopen&&S.dd&&$('#al-fg').querySelector('[data-dd="'+S.dd+'"]'))dd(null)}
+else if(d('ddbtn')){var k=d('ddbtn');dd(S.dd===k?null:k);if(!S.dd)b.focus({preventScroll:true})}
 else if(d('ddclose')){dd(null,true)}
 else if(d('fclear')){S[d('fclear')]={};reset();update()}
 else if(d('view')){apply(VIEWS[d('view')]);reset();update('v-'+d('view'))}
